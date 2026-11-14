@@ -1,0 +1,14 @@
+# Default experiment configuration.
+# Later chats add sections for simulator, reward, env, agents and training.
+seed: 0
+
+cluster:
+  min_servers: 1
+  max_servers: 20
+  server_capacity: 100.0   # requests/s per server at 100% CPU
+  sla_util: 0.85           # CPU utilization above this = SLA violation
+
+workload:
+  step_minutes: 5          # one simulation step = 5 minutes
+  episode_length: 288      # 288 steps = 1 simulated day
+  headroom: 0.95           # cap traces at 95% of the feasible maximum

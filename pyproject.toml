@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "autoscale-rl"
+version = "0.1.0"
+description = "Cloud autoscaling with reinforcement learning (CSCI 5933 course project)"
+authors = [{ name = "Spandana Erukulla" }]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "pandas>=2.1", "matplotlib>=3.8", "pyyaml>=6.0"]
+
+[project.optional-dependencies]
+rl = ["gymnasium>=1.0", "torch>=2.2"]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools]
+packages = ["autoscale_rl"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
