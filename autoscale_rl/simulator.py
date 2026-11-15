@@ -39,7 +39,7 @@ ACTION_DELTA = {ACTION_DOWN: -1, ACTION_HOLD: 0, ACTION_UP: +1}
 TOL = 1e-9
 
 DEFAULT_SIM_REWARD_YAML = Path(__file__).resolve().parent.parent / "configs" / "simulator_reward.yaml"
-_TOP_LEVEL_KEYS = frozenset({"simulator", "reward"})
+_TOP_LEVEL_KEYS = frozenset({"simulator", "reward", "env"})  # "env" added in Module 4
 
 
 # --------------------------------------------------------------------------- validation

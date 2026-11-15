@@ -14,3 +14,15 @@ reward:
     cost_focused: {w_cost: 1.0, w_sla: 0.25, w_over: 0.1, w_chg: 0.05, w_drop: 0.25}
     balanced:     {w_cost: 1.0, w_sla: 1.0,  w_over: 0.1, w_chg: 0.05, w_drop: 1.0}
     sla_focused:  {w_cost: 1.0, w_sla: 4.0,  w_over: 0.1, w_chg: 0.05, w_drop: 4.0}
+
+# --- Module 4: Gymnasium environment (added 2026-11-14) ---
+env:
+  reward_preset: balanced        # cost_focused | balanced | sla_focused
+  initial_servers: required      # required (= ceil(d_0 / (sla_util*C))) | min | max | <int>
+  exclude_scenarios: []          # training hold-out, e.g. [spike] for the unseen-workload test
+  observation:
+    util_clip: 2.0
+    demand_clip: 1.5
+    util_edges: [0.30, 0.50, 0.70, 0.85, 1.00]   # 6 utilisation bins, right-closed
+    trend_threshold: 0.03        # |delta d| / D_max per step that counts as rising/falling
+    time_bins: 1                 # 1 = no time-of-day in the Q-table state

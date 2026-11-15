@@ -35,3 +35,14 @@ Categories:
 | configs/simulator_reward.yaml | Original | Simulator settings and three reward presets |
 | scripts/check_simulator.py | Original | Calibration table |
 | tests/test_simulator.py, tests/test_reward.py | Original | 84 tests |
+
+## Module 4 — environment and observation (2026-11-14)
+
+| File | Category | Notes |
+|---|---|---|
+| autoscale_rl/observation.py | Original | Continuous observation, Q-Learning discretiser of the same vector (R3). Repo's 3-bucket state was examined (src/agent/cloud_autoscaling_env.py @ 7b2eed4); not reused |
+| autoscale_rl/env.py | Original | Gymnasium env composing workloads, simulator, reward; reset options for training/eval/hold-out |
+| autoscale_rl/simulator.py | Original (modified) | YAML may contain an `env:` section |
+| configs/simulator_reward.yaml | Original (modified) | `env:` section |
+| scripts/check_env.py | Original | check_env, reference rollouts, discretiser coverage, speed, figures |
+| tests/test_observation.py, tests/test_env.py | Original | 80 tests |
