@@ -25,3 +25,13 @@ Categories:
 | Smooth / bursty / seasonal transforms | Steady / gradual / spike / peak / low, as listed in the proposal | Matches the proposal's scenarios |
 | Bursts multiply demand 3–7x, then clip at 1.0 (flat-topped spikes) | Additive bursts capped at 95% of the feasible maximum | SLA violations stay avoidable, so they measure policy quality |
 | No train/test separation | Training seeds `< 2^30`, evaluation seeds `>= 2^30`; `exclude=` holds out a scenario | Enables the "unseen workload" research question |
+
+## Module 3 — simulator and reward (2026-11-14)
+
+| File | Category | Notes |
+|---|---|---|
+| autoscale_rl/simulator.py | Original | Cluster dynamics, action encoding, StepOutcome |
+| autoscale_rl/reward.py | Original (structure referenced) | Idea of separate cost/SLA/low-util/change components referenced from rah-ds/Cloud-Autoscaling-using-RL (MIT) @ 7b2eed4, src/agent/cloud_autoscaling_env.py; no code copied; configurable weights, penalties only |
+| configs/simulator_reward.yaml | Original | Simulator settings and three reward presets |
+| scripts/check_simulator.py | Original | Calibration table |
+| tests/test_simulator.py, tests/test_reward.py | Original | 84 tests |
