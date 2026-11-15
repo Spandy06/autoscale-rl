@@ -1,0 +1,16 @@
+# Module 3: simulator and reward settings.
+# Kept in its own file because config.py / default.yaml were not available to extend in
+# Module 3 (load_config rejects unknown sections). To be merged into ProjectConfig in Module 4.
+
+simulator:
+  over_util: 0.30              # util below this (with > min_servers running) = over-provisioned
+  price_per_server_step: 1.0   # notional cost of one server for one 5-minute step
+
+reward:
+  default_preset: balanced
+  # Efficiency weights (w_cost, w_over, w_chg) are fixed across presets.
+  # Performance weights (w_sla, w_drop) = lambda, with lambda = 0.25 / 1 / 4.
+  presets:
+    cost_focused: {w_cost: 1.0, w_sla: 0.25, w_over: 0.1, w_chg: 0.05, w_drop: 0.25}
+    balanced:     {w_cost: 1.0, w_sla: 1.0,  w_over: 0.1, w_chg: 0.05, w_drop: 1.0}
+    sla_focused:  {w_cost: 1.0, w_sla: 4.0,  w_over: 0.1, w_chg: 0.05, w_drop: 4.0}
