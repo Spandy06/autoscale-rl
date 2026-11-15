@@ -11,7 +11,7 @@ requires-python = ">=3.10"
 dependencies = ["numpy>=1.26", "pandas>=2.1", "matplotlib>=3.8", "pyyaml>=6.0"]
 
 [project.optional-dependencies]
-rl = ["gymnasium>=1.0", "torch>=2.2"]
+rl = ["gymnasium>=1.0", "torch>=2.2", "numpy<2; sys_platform == 'darwin' and platform_machine == 'x86_64'", "pandas<3; sys_platform == 'darwin' and platform_machine == 'x86_64'"]
 dev = ["pytest>=8.0"]
 
 [tool.setuptools]
