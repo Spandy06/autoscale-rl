@@ -7,3 +7,5 @@ results/*
 !results/figures/
 results/figures/*
 !results/figures/.gitkeep
+results/tables/
+results/traces/
