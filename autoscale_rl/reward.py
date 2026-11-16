@@ -18,7 +18,7 @@ Every term is <= 0, so r_t <= 0 and the best possible step reward is 0.
 from __future__ import annotations
 
 import math
-from dataclasses import asdict, dataclass, fields
+from dataclasses import asdict, dataclass, field, fields
 from pathlib import Path
 from typing import Any, Mapping
 
@@ -107,22 +107,59 @@ def sla_exchange_rate(cfg: RewardConfig, cluster: ClusterConfig | None = None) -
 _REWARD_SECTION_KEYS = frozenset({"default_preset", "presets"})
 
 
+@dataclass(frozen=True)
+class RewardSettings:
+    """The ``reward:`` section of the project YAML: named presets and the default name.
+
+    Added in Module 5 so ``config.ProjectConfig`` can hold the section as one validated object;
+    ``load_reward_presets`` now parses through this class (same rules as in Module 3).
+    """
+
+    default_preset: str = DEFAULT_PRESET
+    presets: Mapping[str, RewardConfig] = field(default_factory=lambda: dict(REWARD_PRESETS))
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.presets, Mapping) or not self.presets:
+            raise ValueError("reward.presets must be a non-empty mapping")
+        presets = {}
+        for name, w in self.presets.items():
+            presets[str(name)] = w if isinstance(w, RewardConfig) else RewardConfig.from_dict(w)
+        object.__setattr__(self, "presets", presets)
+        if self.default_preset not in presets:
+            raise ValueError(f"default_preset {self.default_preset!r} not in presets {sorted(presets)}")
+
+    @classmethod
+    def from_dict(cls, data: Mapping[str, Any] | None) -> "RewardSettings":
+        if data is None:
+            return cls()
+        if not isinstance(data, Mapping):
+            raise ValueError("reward section must be a mapping")
+        unknown = set(data) - _REWARD_SECTION_KEYS
+        if unknown:
+            raise ValueError(f"unknown reward section keys: {sorted(unknown)}")
+        raw = data.get("presets")
+        if not isinstance(raw, Mapping) or not raw:
+            raise ValueError("reward.presets must be a non-empty mapping")
+        return cls(default_preset=data.get("default_preset", DEFAULT_PRESET), presets=raw)
+
+    def get(self, name: str | None = None) -> RewardConfig:
+        name = name or self.default_preset
+        if name not in self.presets:
+            raise ValueError(f"unknown reward preset {name!r}; choose from {sorted(self.presets)}")
+        return self.presets[name]
+
+    def to_dict(self) -> dict:
+        return {"default_preset": self.default_preset,
+                "presets": {k: v.to_dict() for k, v in self.presets.items()}}
+
+
 def load_reward_presets(path: str | Path | None = None) -> tuple[dict[str, RewardConfig], str]:
     """Load ``reward.presets`` and ``reward.default_preset`` (strict keys)."""
-    section = _read_yaml(path).get("reward") or {}
-    if not isinstance(section, dict):
-        raise ValueError("reward section must be a mapping")
-    unknown = set(section) - _REWARD_SECTION_KEYS
-    if unknown:
-        raise ValueError(f"unknown reward section keys: {sorted(unknown)}")
-    raw = section.get("presets") or {}
-    if not isinstance(raw, dict) or not raw:
+    section = _read_yaml(path).get("reward")
+    if section is None:
         raise ValueError("reward.presets must be a non-empty mapping")
-    presets = {str(name): RewardConfig.from_dict(w) for name, w in raw.items()}
-    default = section.get("default_preset", DEFAULT_PRESET)
-    if default not in presets:
-        raise ValueError(f"default_preset {default!r} not in presets {sorted(presets)}")
-    return presets, default
+    settings = RewardSettings.from_dict(section)
+    return dict(settings.presets), settings.default_preset
 
 
 def load_reward_config(path: str | Path | None = None, preset: str | None = None) -> RewardConfig:

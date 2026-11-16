@@ -12,10 +12,12 @@ held out from training. No real cloud resources or paid services are used.
 
 | Module | Status |
 |---|---|
-| Config (`autoscale_rl/config.py`) | Done |
-| Workload scenarios (`autoscale_rl/workloads.py`) | Done |
-| Simulator, reward, observation, env | Next |
-| Baselines, evaluation, agents, experiments | Planned |
+| Config (`config.py`, `configs/default.yaml`) | Done (single merged config since Module 5) |
+| Workload scenarios (`workloads.py`) | Done |
+| Cluster simulator, reward function (`simulator.py`, `reward.py`) | Done |
+| Gymnasium env, observation, Q-Learning discretiser (`env.py`, `env_config.py`, `observation.py`) | Done |
+| Baselines and evaluation harness (`policies/`, `evaluation.py`) | Done |
+| Q-Learning, DQN, experiment runner, reward study | Next |
 
 ## Setup
 
@@ -24,16 +26,44 @@ Requires Python 3.10+.
 ```bash
 python -m venv .venv
 source .venv/bin/activate            # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-pip install -e .
+pip install -e ".[rl,dev]"           # numpy, pandas, matplotlib, pyyaml + gymnasium, torch, pytest
 ```
+
+On an Intel Mac the `rl` extra pins `numpy<2` and `pandas<3` (torch 2.2.2 is the last Intel-Mac
+build and needs NumPy 1.x). `config` and `workloads` work without the `rl` extra.
 
 ## Run
 
 ```bash
-python -m pytest -q                  # all tests
-python scripts/plot_workloads.py     # saves results/figures/workloads.png
-python scripts/plot_workloads.py --seed 3 --days 2 --out results/figures/workloads_2d.png
+python -m pytest -q                       # all tests (332)
+python scripts/plot_workloads.py          # workload figure + statistics (Module 2)
+python scripts/check_simulator.py         # simulator / reward-preset calibration (Module 3)
+python scripts/check_env.py               # env checks, reference rollouts, figures (Module 4)
+python scripts/evaluate_baselines.py      # baselines on held-out eval traces: tables + figures (Module 5)
+```
+
+Generated tables, traces and figures go to `results/` (git-ignored; regenerate with the scripts).
+
+## Configuration
+
+`configs/default.yaml` holds every setting: `seed`, `cluster`, `workload`, `simulator`, `reward`
+(three presets), `env`, `baselines`, `evaluation`. `autoscale_rl.config.load_config(path)` validates it
+(unknown keys and inconsistent values raise).
+
+## Evaluating a policy
+
+Any object with `act(obs, info) -> action` (and optionally `reset(info)`) can be evaluated:
+
+```python
+from autoscale_rl.config import load_config
+from autoscale_rl.env import env_from_config
+from autoscale_rl.evaluation import evaluate, summarize
+from autoscale_rl.policies import make_baselines
+
+cfg = load_config("configs/default.yaml")
+env = env_from_config(cfg)
+res = evaluate(make_baselines(cfg)["threshold"], env, cfg.evaluation.scenarios, cfg.evaluation.seeds)
+print(summarize(res.episodes)[["scenario", "sla_pct_mean", "mean_servers_mean", "return_balanced_mean"]])
 ```
 
 ## Workload scenarios

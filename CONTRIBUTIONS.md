@@ -46,3 +46,22 @@ Categories:
 | configs/simulator_reward.yaml | Original (modified) | `env:` section |
 | scripts/check_env.py | Original | check_env, reference rollouts, discretiser coverage, speed, figures |
 | tests/test_observation.py, tests/test_env.py | Original | 80 tests |
+
+## Module 5 — config merge, policy interface, baselines, evaluation harness (2026-11-16)
+
+| File | Category | Notes |
+|---|---|---|
+| autoscale_rl/config.py | Original (modified) | `ProjectConfig` now holds every section (simulator, reward, env, baselines, evaluation) with cross-section validation; lazy section imports |
+| configs/default.yaml | Original (modified) | Single project config; absorbs the retired `configs/simulator_reward.yaml` |
+| configs/simulator_reward.yaml | Removed | Content moved unchanged into `default.yaml` |
+| autoscale_rl/env_config.py | Original (moved) | `EnvConfig` moved unchanged from `env.py` so config loading needs no gymnasium |
+| autoscale_rl/env.py | Original (modified) | Re-exports `EnvConfig`; `env_from_config`; `make_env` honours all YAML sections |
+| autoscale_rl/simulator.py, autoscale_rl/reward.py | Original (modified) | YAML loaders read `default.yaml`; `RewardSettings` for the reward section |
+| autoscale_rl/policies/base.py | Original | `Policy` protocol / `BasePolicy`: `act(obs, info)`, `reset(info)`, `start_servers(scenario)` |
+| autoscale_rl/policies/baselines.py | Original (idea referenced) | CPU-threshold, static (fixed / fitted on training traces), random. Threshold idea referenced from `ThresholdPolicy` in rah-ds/Cloud-Autoscaling-using-RL (MIT) @ 7b2eed4 (acts on a utilisation bucket there); no code copied; this one acts on the real CPU value and respects server bounds |
+| autoscale_rl/evaluation.py | Original | Rollout, all E9 metrics, `evaluate`, `evaluate_many`, `summarize`, per-step trace CSVs |
+| scripts/evaluate_baselines.py | Original | Baseline tables E–G and four figures |
+| scripts/check_simulator.py | Original (modified) | `--config` help text only |
+| pyproject.toml | Original (modified) | Automatic package discovery (`autoscale_rl*`), needed for the `policies` subpackage |
+| tests/test_config.py | Original (modified) | +21 tests for the merged config |
+| tests/test_policies.py, tests/test_evaluation.py | Original | 46 + 22 tests |

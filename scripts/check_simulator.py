@@ -72,7 +72,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--seeds", type=int, default=5, help="seeds 0..N-1 averaged")
     ap.add_argument("--days", type=int, default=1)
-    ap.add_argument("--config", default=None, help="simulator_reward.yaml path")
+    ap.add_argument("--config", default=None, help="project YAML (default: configs/default.yaml)")
     args = ap.parse_args()
 
     cluster = ClusterConfig()

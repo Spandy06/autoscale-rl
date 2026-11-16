@@ -24,7 +24,7 @@ from typing import Any, Mapping
 import numpy as np
 import yaml
 
-from .config import ClusterConfig
+from .config import DEFAULT_CONFIG_YAML, PROJECT_SECTIONS, ClusterConfig
 
 ACTION_DOWN = 0
 ACTION_HOLD = 1
@@ -38,8 +38,10 @@ ACTION_DELTA = {ACTION_DOWN: -1, ACTION_HOLD: 0, ACTION_UP: +1}
 # threshold (e.g. util 850/1000 vs sla_util 0.85) are never flagged due to float rounding.
 TOL = 1e-9
 
-DEFAULT_SIM_REWARD_YAML = Path(__file__).resolve().parent.parent / "configs" / "simulator_reward.yaml"
-_TOP_LEVEL_KEYS = frozenset({"simulator", "reward", "env"})  # "env" added in Module 4
+# Module 5: simulator / reward / env settings were merged into configs/default.yaml;
+# configs/simulator_reward.yaml is retired. The old name is kept as an alias.
+DEFAULT_SIM_REWARD_YAML = DEFAULT_CONFIG_YAML
+_TOP_LEVEL_KEYS = frozenset(PROJECT_SECTIONS)
 
 
 # --------------------------------------------------------------------------- validation
@@ -130,7 +132,7 @@ def _read_yaml(path: str | Path | None) -> dict:
 
 
 def load_simulator_config(path: str | Path | None = None) -> SimulatorConfig:
-    """Load the ``simulator:`` section of configs/simulator_reward.yaml (strict)."""
+    """Load the ``simulator:`` section of a project YAML (default: configs/default.yaml), strict."""
     return SimulatorConfig.from_dict(_read_yaml(path).get("simulator"))
 
 

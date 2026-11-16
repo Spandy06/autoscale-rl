@@ -30,7 +30,6 @@ Trace selection at reset (``options``)
 from __future__ import annotations
 
 import numbers
-from dataclasses import asdict, dataclass, field, fields
 from pathlib import Path
 from typing import Any, Mapping
 
@@ -39,88 +38,21 @@ import numpy as np
 from gymnasium import spaces
 
 from .config import ClusterConfig, WorkloadConfig
-from .observation import (
-    OBS_DIM,
-    ObservationConfig,
-    build_observation,
-    observation_bounds,
-)
-from .reward import DEFAULT_PRESET, REWARD_PRESETS, RewardConfig, compute_reward, reward_preset
+from .env_config import INITIAL_SERVER_MODES, EnvConfig, load_env_config  # re-exported (moved in Module 5)
+from .observation import OBS_DIM, build_observation, observation_bounds
+from .reward import RewardConfig, compute_reward, reward_preset
 from .simulator import (
     ACTION_NAMES,
     N_ACTIONS,
     SimulatorConfig,
-    _read_yaml,
-    load_simulator_config,
     required_servers,
     simulate_step,
     transition,
     validate_action,
 )
-from .workloads import SCENARIOS, generate_workload, sample_training_workload
+from .workloads import generate_workload, sample_training_workload
 
-INITIAL_SERVER_MODES = ("required", "min", "max")
-
-
-@dataclass(frozen=True)
-class EnvConfig:
-    """Environment settings (YAML section ``env:``).
-
-    reward_preset: name of a preset in reward.REWARD_PRESETS (ignored if a RewardConfig
-        is passed to the env directly).
-    initial_servers: "required" (= required_servers(d_0)), "min", "max", or an int.
-    exclude_scenarios: scenarios never sampled for *training* resets (unseen-workload test).
-    observation: ObservationConfig settings.
-    """
-
-    reward_preset: str = DEFAULT_PRESET
-    initial_servers: str | int = "required"
-    exclude_scenarios: tuple[str, ...] = ()
-    observation: ObservationConfig = field(default_factory=ObservationConfig)
-
-    def __post_init__(self) -> None:
-        if self.reward_preset not in REWARD_PRESETS:
-            raise ValueError(f"unknown reward_preset {self.reward_preset!r}; choose from {sorted(REWARD_PRESETS)}")
-        init = self.initial_servers
-        if isinstance(init, bool) or not (
-            init in INITIAL_SERVER_MODES or isinstance(init, (numbers.Integral, np.integer))
-        ):
-            raise ValueError(f"initial_servers must be one of {INITIAL_SERVER_MODES} or an int, got {init!r}")
-        excl = tuple(self.exclude_scenarios)
-        bad = set(excl) - set(SCENARIOS)
-        if bad:
-            raise ValueError(f"unknown scenarios in exclude_scenarios: {sorted(bad)}")
-        if len(set(excl)) >= len(SCENARIOS):
-            raise ValueError("exclude_scenarios must leave at least one training scenario")
-        object.__setattr__(self, "exclude_scenarios", excl)
-        if isinstance(self.observation, Mapping):
-            object.__setattr__(self, "observation", ObservationConfig.from_dict(self.observation))
-        elif not isinstance(self.observation, ObservationConfig):
-            raise ValueError("observation must be an ObservationConfig or a mapping")
-
-    @classmethod
-    def from_dict(cls, data: Mapping[str, Any] | None) -> "EnvConfig":
-        data = dict(data or {})
-        unknown = set(data) - {f.name for f in fields(cls)}
-        if unknown:
-            raise ValueError(f"unknown env keys: {sorted(unknown)}")
-        if "exclude_scenarios" in data:
-            data["exclude_scenarios"] = tuple(data["exclude_scenarios"] or ())
-        if "observation" in data:
-            data["observation"] = ObservationConfig.from_dict(data["observation"])
-        return cls(**data)
-
-    def to_dict(self) -> dict:
-        d = asdict(self)
-        d["exclude_scenarios"] = list(self.exclude_scenarios)
-        d["observation"] = self.observation.to_dict()
-        return d
-
-
-def load_env_config(path: str | Path | None = None) -> EnvConfig:
-    """Load the ``env:`` section of configs/simulator_reward.yaml (strict keys)."""
-    return EnvConfig.from_dict(_read_yaml(path).get("env"))
-
+__all__ = ["CloudAutoscalingEnv", "EnvConfig", "INITIAL_SERVER_MODES", "env_from_config", "load_env_config", "make_env"]
 
 class CloudAutoscalingEnv(gym.Env):
     """Simulated autoscaling MDP. Actions: 0 scale down, 1 hold, 2 scale up (+/-1 server)."""
@@ -265,17 +197,45 @@ class CloudAutoscalingEnv(gym.Env):
         return self._obs(), float(reward), False, truncated, info
 
 
+def env_from_config(
+    project_cfg,
+    reward_preset_name: str | None = None,
+    exclude_scenarios: tuple[str, ...] | list[str] | None = None,
+    **overrides: Any,
+) -> CloudAutoscalingEnv:
+    """Build the env from a ``config.ProjectConfig`` (cluster, workload, simulator, reward presets
+    and env sections), optionally overriding ``env`` keys. The reward weights come from the
+    project's ``reward.presets``, so a YAML edit of a preset's weights reaches the env."""
+    cfg = project_cfg.env.to_dict()
+    if reward_preset_name is not None:
+        cfg["reward_preset"] = reward_preset_name
+    if exclude_scenarios is not None:
+        cfg["exclude_scenarios"] = list(exclude_scenarios)
+    cfg.update(overrides)
+    env_cfg = EnvConfig.from_dict(cfg)
+    return CloudAutoscalingEnv(
+        env_cfg,
+        cluster=project_cfg.cluster,
+        workload=project_cfg.workload,
+        sim_cfg=project_cfg.simulator,
+        reward_cfg=project_cfg.reward.get(env_cfg.reward_preset),
+    )
+
+
 def make_env(
     reward_preset_name: str | None = None,
     exclude_scenarios: tuple[str, ...] | list[str] | None = None,
     config_path: str | Path | None = None,
     **overrides: Any,
 ) -> CloudAutoscalingEnv:
-    """Convenience constructor: settings from YAML (``env`` + ``simulator`` sections) with overrides."""
-    cfg = load_env_config(config_path).to_dict()
-    if reward_preset_name is not None:
-        cfg["reward_preset"] = reward_preset_name
-    if exclude_scenarios is not None:
-        cfg["exclude_scenarios"] = list(exclude_scenarios)
-    cfg.update(overrides)
-    return CloudAutoscalingEnv(EnvConfig.from_dict(cfg), sim_cfg=load_simulator_config(config_path))
+    """Convenience constructor from a project YAML (default: configs/default.yaml) with overrides.
+
+    Module 5: reads *all* sections via ``config.load_config`` (Module 4 read only ``env`` and
+    ``simulator`` and always used the default cluster/workload)."""
+    from .config import DEFAULT_CONFIG_YAML, ProjectConfig, load_config
+
+    if config_path is None:
+        project_cfg = load_config(DEFAULT_CONFIG_YAML) if DEFAULT_CONFIG_YAML.exists() else ProjectConfig()
+    else:
+        project_cfg = load_config(config_path)
+    return env_from_config(project_cfg, reward_preset_name, exclude_scenarios, **overrides)
