@@ -65,3 +65,14 @@ Categories:
 | pyproject.toml | Original (modified) | Automatic package discovery (`autoscale_rl*`), needed for the `policies` subpackage |
 | tests/test_config.py | Original (modified) | +21 tests for the merged config |
 | tests/test_policies.py, tests/test_evaluation.py | Original | 46 + 22 tests |
+
+## Module 6 — Q-Learning agent and training loop (2026-11-17)
+
+| File | Category | Notes |
+|---|---|---|
+| autoscale_rl/agents/q_learning.py | Adapted | From `src/agent/q_learning_agent.py::QLearningAgent` in rah-ds/Cloud-Autoscaling-using-RL (MIT) @ 7b2eed4. Kept: Q-table (state × action), tabular update, ε-greedy, save/load, greedy-policy extraction. Changed: bootstraps at truncation (only `terminated` drops γ max Q), state = `Discretizer` of the continuous observation (R3), own seeded RNG (no global `np.random.seed`), linear ε schedule, tie-break hold > up > down and untried actions skipped, `.npz` + JSON instead of pickle, Module 5 `act(obs, info)` interface. `QLearningConfig` is original |
+| autoscale_rl/agents/__init__.py | Original | |
+| autoscale_rl/training.py | Original (loop referenced) | Episode loop of `train_q_learning` in the same file was read; this one passes `terminated` (not `done`) to the learner, seeds the env once, logs E9-style stats from `info`, validates through the Module 5 harness on validation seeds. `TrainingConfig`, `validation_seeds` |
+| autoscale_rl/config.py, configs/default.yaml | Original (modified) | `q_learning` and `training` sections |
+| scripts/train_q_learning.py, scripts/tune_q_learning.py | Original | Training, test evaluation vs baselines, Tables I–M, 6 figures; gamma sweep on validation seeds |
+| tests/test_q_learning.py, tests/test_training.py | Original | 48 tests |

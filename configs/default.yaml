@@ -1,6 +1,6 @@
 # Default experiment configuration — the single project config.
 # Module 5 merged the former configs/simulator_reward.yaml (simulator, reward, env) into this file
-# and added the baselines and evaluation sections. Loaded and validated by
+# and added the baselines and evaluation sections; Module 6 added q_learning and training. Loaded and validated by
 # autoscale_rl.config.load_config; unknown sections or keys raise an error.
 seed: 0
 
@@ -53,3 +53,18 @@ baselines:
 evaluation:
   n_seeds: 10                    # evaluation seeds per scenario: 2**30 .. 2**30 + 9
   scenarios: [steady, gradual, spike, peak, low]
+
+# --- Module 6: Q-Learning agent and training loop ---
+q_learning:
+  alpha: 0.1                     # constant learning rate
+  gamma: 0.90                    # discount; best of 0.90 / 0.95 / 0.99 on validation seeds (scripts/tune_q_learning.py)
+  epsilon_start: 1.0             # epsilon-greedy: linear decay ...
+  epsilon_end: 0.05              # ... to this value ...
+  epsilon_decay_fraction: 0.6    # ... over the first 60 % of episodes, then constant
+  n_episodes: 3000               # one simulated day each
+  q_init: 0.0                    # initial Q value (optimistic: every reward is <= 0)
+
+training:
+  seeds: [0, 1, 2]               # training seeds (env trace sampler + agent RNG); mean +- std over these (R5)
+  eval_every: 100                # greedy validation every N episodes
+  val_seeds_per_scenario: 2      # validation seeds 2**30 + 2**20 + i (disjoint from training and test seeds)

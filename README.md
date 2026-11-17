@@ -17,7 +17,8 @@ held out from training. No real cloud resources or paid services are used.
 | Cluster simulator, reward function (`simulator.py`, `reward.py`) | Done |
 | Gymnasium env, observation, Q-Learning discretiser (`env.py`, `env_config.py`, `observation.py`) | Done |
 | Baselines and evaluation harness (`policies/`, `evaluation.py`) | Done |
-| Q-Learning, DQN, experiment runner, reward study | Next |
+| Q-Learning agent and training loop (`agents/q_learning.py`, `training.py`) | Done (Module 6) |
+| DQN, experiment runner, reward study | Next |
 
 ## Setup
 
@@ -35,11 +36,13 @@ build and needs NumPy 1.x). `config` and `workloads` work without the `rl` extra
 ## Run
 
 ```bash
-python -m pytest -q                       # all tests (332)
+python -m pytest -q                       # all tests (380)
 python scripts/plot_workloads.py          # workload figure + statistics (Module 2)
 python scripts/check_simulator.py         # simulator / reward-preset calibration (Module 3)
 python scripts/check_env.py               # env checks, reference rollouts, figures (Module 4)
 python scripts/evaluate_baselines.py      # baselines on held-out eval traces: tables + figures (Module 5)
+python scripts/tune_q_learning.py         # gamma sweep on validation seeds (Module 6, ~3-7 min)
+python scripts/train_q_learning.py --time-bins 1 4   # train 3 seeds, test vs baselines, tables I-M + 6 figures (Module 6)
 ```
 
 Generated tables, traces and figures go to `results/` (git-ignored; regenerate with the scripts).
@@ -65,6 +68,14 @@ env = env_from_config(cfg)
 res = evaluate(make_baselines(cfg)["threshold"], env, cfg.evaluation.scenarios, cfg.evaluation.seeds)
 print(summarize(res.episodes)[["scenario", "sla_pct_mean", "mean_servers_mean", "return_balanced_mean"]])
 ```
+
+## Seeds
+
+| Purpose | Seeds |
+|---|---|
+| Training traces | drawn by the env from `[0, 2**30)` after `env.reset(seed=training_seed)` |
+| Validation (learning curves, gamma choice) | `2**30 + 2**20 + i` (`training.validation_seeds`) |
+| Test (every reported result) | `2**30 + i` (`workloads.eval_seeds`) |
 
 ## Workload scenarios
 

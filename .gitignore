@@ -9,3 +9,4 @@ results/figures/*
 !results/figures/.gitkeep
 results/tables/
 results/traces/
+results/agents/

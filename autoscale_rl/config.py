@@ -5,11 +5,11 @@ All tunable numbers live here (defaults) or in ``configs/default.yaml``.
 Module 2 defined ``seed``, ``cluster`` and ``workload``. Module 5 merged the sections that
 Modules 3-4 had kept in ``configs/simulator_reward.yaml`` (``simulator``, ``reward``, ``env``) and
 added ``baselines`` and ``evaluation``, so ``configs/default.yaml`` is now the single project
-config and ``load_config`` validates all of it.
+config and ``load_config`` validates all of it. Module 6 added ``q_learning`` and ``training``.
 
 The section classes for the later modules are defined in their own modules (which import this
 one), so they are imported lazily inside functions here to avoid an import cycle. None of them
-imports gymnasium: ``load_config`` still works with numpy/pandas/pyyaml only.
+imports gymnasium or torch: ``load_config`` still works with numpy/pandas/pyyaml only.
 
 Original code (not adapted from the reference repository).
 """
@@ -29,10 +29,13 @@ if TYPE_CHECKING:  # only for type hints; real imports are lazy (see module docs
     from .policies.baselines import BaselineConfig
     from .reward import RewardSettings
     from .simulator import SimulatorConfig
+    from .agents.q_learning import QLearningConfig
+    from .training import TrainingConfig
 
 MINUTES_PER_DAY = 24 * 60
 DEFAULT_CONFIG_YAML = Path(__file__).resolve().parent.parent / "configs" / "default.yaml"
-PROJECT_SECTIONS = ("seed", "cluster", "workload", "simulator", "reward", "env", "baselines", "evaluation")
+PROJECT_SECTIONS = ("seed", "cluster", "workload", "simulator", "reward", "env", "baselines", "evaluation",
+                    "q_learning", "training")
 
 
 @dataclass(frozen=True)
@@ -112,6 +115,16 @@ def _evaluation_cls():
     return EvaluationConfig
 
 
+def _q_learning_cls():
+    from .agents.q_learning import QLearningConfig
+    return QLearningConfig
+
+
+def _training_cls():
+    from .training import TrainingConfig
+    return TrainingConfig
+
+
 # section name -> factory of its class (each class has from_dict / to_dict)
 _SECTION_CLASSES = {
     "simulator": _simulator_cls,
@@ -119,6 +132,8 @@ _SECTION_CLASSES = {
     "env": _env_cls,
     "baselines": _baselines_cls,
     "evaluation": _evaluation_cls,
+    "q_learning": _q_learning_cls,
+    "training": _training_cls,
 }
 
 
@@ -140,6 +155,8 @@ class ProjectConfig:
     env: "EnvConfig" = field(default_factory=lambda: _env_cls()())
     baselines: "BaselineConfig" = field(default_factory=lambda: _baselines_cls()())
     evaluation: "EvaluationConfig" = field(default_factory=lambda: _evaluation_cls()())
+    q_learning: "QLearningConfig" = field(default_factory=lambda: _q_learning_cls()())
+    training: "TrainingConfig" = field(default_factory=lambda: _training_cls()())
 
     def __post_init__(self) -> None:
         if isinstance(self.seed, bool) or not isinstance(self.seed, numbers.Integral) or self.seed < 0:
