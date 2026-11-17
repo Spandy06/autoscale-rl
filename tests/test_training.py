@@ -138,7 +138,7 @@ def test_training_config_defaults_yaml_and_round_trip(tmp_path):
     cfg = load_config(ROOT / "configs" / "default.yaml")
     assert cfg.training == t and cfg == ProjectConfig()
     raw = yaml.safe_load((ROOT / "configs" / "default.yaml").read_text())
-    assert tuple(raw) == PROJECT_SECTIONS and PROJECT_SECTIONS[-2:] == ("q_learning", "training")
+    assert tuple(raw) == PROJECT_SECTIONS and PROJECT_SECTIONS[-3:] == ("q_learning", "training", "dqn")  # Module 7: + dqn
     c2 = config_from_dict({"q_learning": {"gamma": 0.9, "n_episodes": 50}, "training": {"seeds": [7, 8]}})
     p = tmp_path / "rt.yaml"
     p.write_text(yaml.safe_dump(c2.to_dict()))

@@ -18,6 +18,9 @@ CPU utilisation     mean_cpu_util, p95_cpu_util; CPU is capped at 100 % (served 
 SLA violations      sla_steps, sla_pct (util > sla_util)
 scaling actions     scaling_actions = scale_ups + scale_downs (actual changes in n);
                     futile_requests (requested change that the bounds clipped)
+oscillation         reversals: actual changes that undo the previous step's actual change
+                    (+1 then -1, or -1 then +1, on consecutive steps); reversal_pct = 100 *
+                    reversals / scaling_actions (0 if no change). Added in Module 7.
 over-provisioning   over_steps, over_pct (util < over_util with n > min); mean_excess_servers
 under-provisioning  under_steps, under_pct (demand dropped); mean_shortfall_servers; dropped_pct
 allocation gap      mean_excess_servers = mean(max(0, n - req)), mean_shortfall_servers =
@@ -51,6 +54,7 @@ TERM_COLUMNS = ("cost", "sla", "over", "change", "drop")
 METRICS = (
     "return_env", "mean_servers", "server_steps", "cost", "mean_cpu_util", "p95_cpu_util",
     "sla_steps", "sla_pct", "scale_ups", "scale_downs", "scaling_actions", "futile_requests",
+    "reversals", "reversal_pct",
     "over_steps", "over_pct", "under_steps", "under_pct", "dropped_pct",
     "mean_excess_servers", "mean_shortfall_servers",
 )
@@ -175,6 +179,7 @@ def episode_metrics(trace: pd.DataFrame, presets: Mapping[str, RewardConfig] | N
         "scale_ups": int((delta > 0).sum()),
         "scale_downs": int((delta < 0).sum()),
         "futile_requests": int((requested & ~trace["scaled"].to_numpy(bool)).sum()),
+        "reversals": int((delta[1:] * delta[:-1] < 0).sum()),
         "over_steps": int(trace["over_provisioned"].sum()),
         "under_steps": int(trace["under_provisioned"].sum()),
         "dropped_pct": 100.0 * float(trace["dropped"].sum()) / total_demand if total_demand > 0 else 0.0,
@@ -182,6 +187,7 @@ def episode_metrics(trace: pd.DataFrame, presets: Mapping[str, RewardConfig] | N
         "mean_shortfall_servers": float(np.maximum(req - n, 0).mean()),
     }
     m["scaling_actions"] = m["scale_ups"] + m["scale_downs"]
+    m["reversal_pct"] = 100.0 * m["reversals"] / m["scaling_actions"] if m["scaling_actions"] else 0.0
     m["sla_pct"] = 100.0 * m["sla_steps"] / n_steps
     m["over_pct"] = 100.0 * m["over_steps"] / n_steps
     m["under_pct"] = 100.0 * m["under_steps"] / n_steps

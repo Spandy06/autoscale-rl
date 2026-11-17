@@ -5,7 +5,8 @@ All tunable numbers live here (defaults) or in ``configs/default.yaml``.
 Module 2 defined ``seed``, ``cluster`` and ``workload``. Module 5 merged the sections that
 Modules 3-4 had kept in ``configs/simulator_reward.yaml`` (``simulator``, ``reward``, ``env``) and
 added ``baselines`` and ``evaluation``, so ``configs/default.yaml`` is now the single project
-config and ``load_config`` validates all of it. Module 6 added ``q_learning`` and ``training``.
+config and ``load_config`` validates all of it. Module 6 added ``q_learning`` and ``training``;
+Module 7 added ``dqn`` (class in the torch-free ``agents/dqn_config.py``).
 
 The section classes for the later modules are defined in their own modules (which import this
 one), so they are imported lazily inside functions here to avoid an import cycle. None of them
@@ -31,11 +32,12 @@ if TYPE_CHECKING:  # only for type hints; real imports are lazy (see module docs
     from .simulator import SimulatorConfig
     from .agents.q_learning import QLearningConfig
     from .training import TrainingConfig
+    from .agents.dqn_config import DQNConfig
 
 MINUTES_PER_DAY = 24 * 60
 DEFAULT_CONFIG_YAML = Path(__file__).resolve().parent.parent / "configs" / "default.yaml"
 PROJECT_SECTIONS = ("seed", "cluster", "workload", "simulator", "reward", "env", "baselines", "evaluation",
-                    "q_learning", "training")
+                    "q_learning", "training", "dqn")
 
 
 @dataclass(frozen=True)
@@ -125,6 +127,11 @@ def _training_cls():
     return TrainingConfig
 
 
+def _dqn_cls():
+    from .agents.dqn_config import DQNConfig
+    return DQNConfig
+
+
 # section name -> factory of its class (each class has from_dict / to_dict)
 _SECTION_CLASSES = {
     "simulator": _simulator_cls,
@@ -134,6 +141,7 @@ _SECTION_CLASSES = {
     "evaluation": _evaluation_cls,
     "q_learning": _q_learning_cls,
     "training": _training_cls,
+    "dqn": _dqn_cls,
 }
 
 
@@ -157,6 +165,7 @@ class ProjectConfig:
     evaluation: "EvaluationConfig" = field(default_factory=lambda: _evaluation_cls()())
     q_learning: "QLearningConfig" = field(default_factory=lambda: _q_learning_cls()())
     training: "TrainingConfig" = field(default_factory=lambda: _training_cls()())
+    dqn: "DQNConfig" = field(default_factory=lambda: _dqn_cls()())
 
     def __post_init__(self) -> None:
         if isinstance(self.seed, bool) or not isinstance(self.seed, numbers.Integral) or self.seed < 0:

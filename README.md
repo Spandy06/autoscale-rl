@@ -18,7 +18,8 @@ held out from training. No real cloud resources or paid services are used.
 | Gymnasium env, observation, Q-Learning discretiser (`env.py`, `env_config.py`, `observation.py`) | Done |
 | Baselines and evaluation harness (`policies/`, `evaluation.py`) | Done |
 | Q-Learning agent and training loop (`agents/q_learning.py`, `training.py`) | Done (Module 6) |
-| DQN, experiment runner, reward study | Next |
+| DQN agent (`agents/dqn.py`, `agents/dqn_config.py`) | Done (Module 7) |
+| Experiment runner, reward study | Next |
 
 ## Setup
 
@@ -36,13 +37,15 @@ build and needs NumPy 1.x). `config` and `workloads` work without the `rl` extra
 ## Run
 
 ```bash
-python -m pytest -q                       # all tests (380)
+python -m pytest -q                       # all tests (421)
 python scripts/plot_workloads.py          # workload figure + statistics (Module 2)
 python scripts/check_simulator.py         # simulator / reward-preset calibration (Module 3)
 python scripts/check_env.py               # env checks, reference rollouts, figures (Module 4)
 python scripts/evaluate_baselines.py      # baselines on held-out eval traces: tables + figures (Module 5)
 python scripts/tune_q_learning.py         # gamma sweep on validation seeds (Module 6, ~3-7 min)
 python scripts/train_q_learning.py --time-bins 1 4   # train 3 seeds, test vs baselines, tables I-M + 6 figures (Module 6)
+python scripts/tune_dqn.py                # DQN lr x gamma sweep on validation seeds (Module 7)
+python scripts/train_dqn.py --eval-every 50          # train DQN 3 seeds; test vs Q-Learning + baselines, tables P-V + 6 figures (Module 7; needs Module 6 agents)
 ```
 
 Generated tables, traces and figures go to `results/` (git-ignored; regenerate with the scripts).
@@ -50,7 +53,7 @@ Generated tables, traces and figures go to `results/` (git-ignored; regenerate w
 ## Configuration
 
 `configs/default.yaml` holds every setting: `seed`, `cluster`, `workload`, `simulator`, `reward`
-(three presets), `env`, `baselines`, `evaluation`. `autoscale_rl.config.load_config(path)` validates it
+(three presets), `env`, `baselines`, `evaluation`, `q_learning`, `training`, `dqn`. `autoscale_rl.config.load_config(path)` validates it
 (unknown keys and inconsistent values raise).
 
 ## Evaluating a policy
@@ -74,7 +77,7 @@ print(summarize(res.episodes)[["scenario", "sla_pct_mean", "mean_servers_mean", 
 | Purpose | Seeds |
 |---|---|
 | Training traces | drawn by the env from `[0, 2**30)` after `env.reset(seed=training_seed)` |
-| Validation (learning curves, gamma choice) | `2**30 + 2**20 + i` (`training.validation_seeds`) |
+| Validation (learning curves, hyper-parameter choice) | `2**30 + 2**20 + i` (`training.validation_seeds`) |
 | Test (every reported result) | `2**30 + i` (`workloads.eval_seeds`) |
 
 ## Workload scenarios

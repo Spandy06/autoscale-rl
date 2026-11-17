@@ -76,3 +76,16 @@ Categories:
 | autoscale_rl/config.py, configs/default.yaml | Original (modified) | `q_learning` and `training` sections |
 | scripts/train_q_learning.py, scripts/tune_q_learning.py | Original | Training, test evaluation vs baselines, Tables I–M, 6 figures; gamma sweep on validation seeds |
 | tests/test_q_learning.py, tests/test_training.py | Original | 48 tests |
+
+## Module 7 — DQN agent (2026-11-17)
+
+| File | Category | Notes |
+|---|---|---|
+| autoscale_rl/agents/dqn.py | Adapted | From `src/agent/deep_rl_agents.py` (`QNetwork`, `ReplayBuffer`, `DQNAgent`) in rah-ds/Cloud-Autoscaling-using-RL (MIT) @ 7b2eed4. Kept: MLP Q-network, uniform experience replay, hard-updated target network, target r + γ(1−d) max Q_target, Adam, gradient-norm clipping, ε-greedy, state_dict save. Changed: buffer stores `terminated` only (truncation bootstraps), Module 6 learner interface + Module 5 `act(obs, info)`, 6-feature continuous observation, no global RNG (weights seeded inside `torch.random.fork_rng`, own NumPy RNG for exploration and sampling), NumPy ring buffer, `learning_starts` + `train_every`, Huber loss, linear ε shared with Q-Learning, CPU only, tie-break hold > up > down, `weights_only` load + JSON metadata checks |
+| autoscale_rl/agents/dqn_config.py | Original | `DQNConfig` (torch-free so `load_config` never imports torch) |
+| autoscale_rl/agents/__init__.py | Original (modified) | Exports `DQNConfig`; `DQNAgent`, `QNetwork`, `ReplayBuffer` loaded lazily |
+| autoscale_rl/config.py, configs/default.yaml | Original (modified) | `dqn` section |
+| autoscale_rl/evaluation.py | Original (modified) | New metrics `reversals`, `reversal_pct` (oscillation); existing metrics unchanged |
+| scripts/tune_dqn.py, scripts/train_dqn.py | Original | lr × γ sweep on validation seeds; training, test comparison with Q-Learning and baselines, Tables P–V, 6 figures (helpers imported from `train_q_learning.py`) |
+| tests/test_dqn.py | Original | 40 tests |
+| tests/test_evaluation.py, tests/test_training.py | Original (modified) | +1 reversal test; section-order assertion now includes `dqn` |

@@ -91,6 +91,20 @@ def test_futile_requests_counted():
     assert (m["futile_requests"], m["scaling_actions"], m["scale_downs"]) == (2, 1, 1)
 
 
+def test_reversals_count_changes_undone_on_the_next_step():
+    """Module 7 oscillation metric. n: 10 -> 11, 10, 9, 10, 10, 11 (deltas +1 -1 -1 +1 0 +1)."""
+    acts = [ACTION_UP, ACTION_DOWN, ACTION_DOWN, ACTION_UP, ACTION_HOLD, ACTION_UP]
+    tr = rollout(Scripted(acts), CloudAutoscalingEnv(), "custom", demand=[500.0] * 7, initial_servers=10)
+    m = episode_metrics(tr)
+    assert tr["servers"].tolist() == [11, 10, 9, 10, 10, 11]
+    assert (m["scaling_actions"], m["reversals"]) == (5, 2)            # +1/-1 at t=2, -1/+1 at t=4
+    assert m["reversal_pct"] == pytest.approx(40.0)
+    assert episode_metrics(hand_trace())["reversals"] == 0             # 0 -1 -1 -1: no reversal
+    still = rollout(Scripted([ACTION_HOLD] * 3), CloudAutoscalingEnv(), "custom", demand=[500.0] * 4,
+                    initial_servers=10)
+    assert episode_metrics(still)["reversal_pct"] == 0.0               # no change -> 0, not NaN
+
+
 def test_cpu_util_is_capped_at_100_percent():
     tr = rollout(Scripted([ACTION_HOLD]), CloudAutoscalingEnv(), "custom", demand=[50.0, 500.0], initial_servers=1)
     m = episode_metrics(tr)
