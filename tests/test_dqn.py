@@ -254,7 +254,7 @@ def test_dqn_config_defaults_equal_yaml_and_round_trip(tmp_path):
     c = DQNConfig()
     assert (c.hidden_sizes, c.lr, c.gamma, c.batch_size, c.buffer_size, c.learning_starts, c.train_every,
             c.target_update_every, c.loss, c.grad_clip, c.epsilon_start, c.epsilon_end, c.epsilon_decay_fraction,
-            c.n_episodes) == ((64, 64), 1e-3, 0.90, 64, 50_000, 1_000, 4, 250, "huber", 10.0, 1.0, 0.05, 0.5, 600)
+            c.n_episodes) == ((64, 64), 3e-4, 0.90, 64, 50_000, 1_000, 4, 250, "huber", 10.0, 1.0, 0.05, 0.5, 600)
     cfg = load_config(ROOT / "configs" / "default.yaml")
     assert cfg.dqn == c and cfg == ProjectConfig()
     raw = yaml.safe_load((ROOT / "configs" / "default.yaml").read_text())

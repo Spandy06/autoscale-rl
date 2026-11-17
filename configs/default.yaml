@@ -72,7 +72,7 @@ training:
 # --- Module 7: DQN agent (continuous observation) ---
 dqn:
   hidden_sizes: [64, 64]         # MLP 6 -> 64 -> 64 -> 3, ReLU
-  lr: 0.001                      # Adam
+  lr: 0.0003                     # Adam; chosen on validation seeds (scripts/tune_dqn.py, Mac run 2026-11-17)
   gamma: 0.90                    # discount (same horizon as Q-Learning)
   batch_size: 64
   buffer_size: 50000             # replay capacity (~174 days of transitions)

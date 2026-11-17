@@ -43,7 +43,7 @@ class DQNConfig:
     """
 
     hidden_sizes: tuple[int, ...] = (64, 64)
-    lr: float = 1e-3
+    lr: float = 3e-4
     gamma: float = 0.90
     batch_size: int = 64
     buffer_size: int = 50_000
