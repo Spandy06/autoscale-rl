@@ -89,3 +89,13 @@ Categories:
 | scripts/tune_dqn.py, scripts/train_dqn.py | Original | lr × γ sweep on validation seeds; training, test comparison with Q-Learning and baselines, Tables P–V, 6 figures (helpers imported from `train_q_learning.py`) |
 | tests/test_dqn.py | Original | 40 tests |
 | tests/test_evaluation.py, tests/test_training.py | Original (modified) | +1 reversal test; section-order assertion now includes `dqn` |
+
+## Module 8 — Experiment runner and unseen-workload test (2026-11-17)
+
+| File | Category | Notes |
+|---|---|---|
+| autoscale_rl/experiments.py | Original | `ExperimentSpec`, registry loader, per-experiment directories with spec fingerprint (no overwrite, resume), train → save → re-load → test per seed, baselines incl. static fitted without the held-out scenario, seed-level summaries, paired differences. No counterpart in the reference repository |
+| configs/experiments.yaml | Original | Registry: in-distribution Q-Learning/DQN, `spike` and `peak` held out for each agent |
+| scripts/run_experiments.py, scripts/report_unseen.py | Original | Runner CLI; Tables 8.1–8.4 and Figures 8.1–8.2 (plot helpers imported from `train_q_learning.py`) |
+| tests/test_experiments.py | Original | 29 tests |
+| README.md | Original (modified) | Module 8 commands and section |

@@ -19,7 +19,8 @@ held out from training. No real cloud resources or paid services are used.
 | Baselines and evaluation harness (`policies/`, `evaluation.py`) | Done |
 | Q-Learning agent and training loop (`agents/q_learning.py`, `training.py`) | Done (Module 6) |
 | DQN agent (`agents/dqn.py`, `agents/dqn_config.py`) | Done (Module 7) |
-| Experiment runner, reward study | Next |
+| Experiment runner + unseen-workload test (`experiments.py`, `configs/experiments.yaml`) | Done (Module 8) |
+| Reward study | Next |
 
 ## Setup
 
@@ -37,7 +38,7 @@ build and needs NumPy 1.x). `config` and `workloads` work without the `rl` extra
 ## Run
 
 ```bash
-python -m pytest -q                       # all tests (421)
+python -m pytest -q                       # all tests (450)
 python scripts/plot_workloads.py          # workload figure + statistics (Module 2)
 python scripts/check_simulator.py         # simulator / reward-preset calibration (Module 3)
 python scripts/check_env.py               # env checks, reference rollouts, figures (Module 4)
@@ -46,7 +47,20 @@ python scripts/tune_q_learning.py         # gamma sweep on validation seeds (Mod
 python scripts/train_q_learning.py --time-bins 1 4   # train 3 seeds, test vs baselines, tables I-M + 6 figures (Module 6)
 python scripts/tune_dqn.py                # DQN lr x gamma sweep on validation seeds (Module 7)
 python scripts/train_dqn.py --eval-every 50          # train DQN 3 seeds; test vs Q-Learning + baselines, tables P-V + 6 figures (Module 7; needs Module 6 agents)
+python scripts/run_experiments.py --list             # experiment registry (configs/experiments.yaml) and progress (Module 8)
+python scripts/run_experiments.py --jobs 4           # train + test every registry experiment -> results/experiments/<id>/ (resumable)
+python scripts/report_unseen.py                      # unseen-workload tables 8.1-8.4 + figures (Module 8)
 ```
+
+## Experiments
+
+`configs/experiments.yaml` lists experiments: agent (`q_learning` | `dqn`) × reward preset ×
+held-out scenarios (`exclude_scenarios`) × training seeds. `run_experiments.py` trains each seed,
+saves the agent, re-loads it and evaluates it on the test traces with the evaluation harness, and
+writes `results/experiments/<id>/` (an id whose spec or config changed is refused unless `--force`;
+finished seeds are kept, so a run resumes). The baselines, including a static baseline fitted
+without the held-out scenario, go to `results/experiments/_baselines/`. A held-out scenario is
+never used for training *or* validation, only for testing.
 
 Generated tables, traces and figures go to `results/` (git-ignored; regenerate with the scripts).
 

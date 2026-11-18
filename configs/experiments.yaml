@@ -1,0 +1,42 @@
+# Experiment registry (Module 8). Read by autoscale_rl.experiments.load_registry and
+# scripts/run_experiments.py. Each entry: one learning agent x one reward preset x one hold-out set,
+# trained for every training seed. Omitted keys come from configs/default.yaml:
+#   preset -> env.reward_preset, seeds -> training.seeds, episodes -> <agent>.n_episodes,
+#   eval_every -> training.eval_every (validation only; never changes training).
+# Results: results/experiments/<id>/ (one directory per id; a changed spec under an existing id
+# is refused unless --force). Module 9 adds the reward-study entries here.
+experiments:
+  # --- in-distribution (trained on all five scenarios); reproduce the Module 6 / 7 main agents
+  - id: q_learning_balanced
+    agent: q_learning
+    preset: balanced
+    description: Q-Learning, all scenarios (Module 6 main agent)
+  - id: dqn_balanced
+    agent: dqn
+    preset: balanced
+    eval_every: 50
+    description: DQN, all scenarios (Module 7 main agent)
+
+  # --- unseen-workload test (proposal RQ5): one scenario never seen in training or validation
+  - id: q_learning_balanced_no_spike
+    agent: q_learning
+    preset: balanced
+    exclude_scenarios: [spike]
+    description: Q-Learning, spike held out
+  - id: dqn_balanced_no_spike
+    agent: dqn
+    preset: balanced
+    exclude_scenarios: [spike]
+    eval_every: 50
+    description: DQN, spike held out
+  - id: q_learning_balanced_no_peak
+    agent: q_learning
+    preset: balanced
+    exclude_scenarios: [peak]
+    description: Q-Learning, peak held out
+  - id: dqn_balanced_no_peak
+    agent: dqn
+    preset: balanced
+    exclude_scenarios: [peak]
+    eval_every: 50
+    description: DQN, peak held out
