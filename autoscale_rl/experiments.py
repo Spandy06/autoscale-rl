@@ -467,9 +467,13 @@ class RunReport:
 
 def run_experiments(specs: Sequence[ExperimentSpec], cfg, root: str | Path = DEFAULT_ROOT, *, jobs: int = 1,
                     force: bool = False, keep_traces: bool = True, baselines: bool = True,
-                    log=print) -> RunReport:
+                    baseline_holdouts: Iterable[Sequence[str]] | None = None, log=print) -> RunReport:
     """Train and evaluate every (experiment, seed) not finished yet; then collect each experiment
-    and (by default) evaluate the baselines on the same test traces."""
+    and (by default) evaluate the baselines on the same test traces.
+
+    ``baseline_holdouts``: hold-out sets for the pooled static baselines (``static_<q>_no_<x>``). Default:
+    those of ``specs``. Pass the hold-outs of the whole registry when running a subset, otherwise the
+    rewritten ``_baselines/`` would lose plans other experiments' reports need (Module 9 fix)."""
     root = Path(root)
     resolved = [s.resolve(cfg) for s in specs]
     if len({r.id for r in resolved}) != len(resolved):
@@ -499,7 +503,9 @@ def run_experiments(specs: Sequence[ExperimentSpec], cfg, root: str | Path = DEF
     for r in resolved:
         rep.results[r.id] = collect(r, root)
     if baselines:
-        run_baselines(cfg, root, [r.exclude_scenarios for r in resolved], keep_traces=keep_traces)
+        holdouts = [r.exclude_scenarios for r in resolved] if baseline_holdouts is None else \
+            [tuple(h) for h in baseline_holdouts] + [r.exclude_scenarios for r in resolved]
+        run_baselines(cfg, root, holdouts, keep_traces=keep_traces)
     return rep
 
 

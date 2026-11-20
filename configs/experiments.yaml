@@ -4,7 +4,7 @@
 #   preset -> env.reward_preset, seeds -> training.seeds, episodes -> <agent>.n_episodes,
 #   eval_every -> training.eval_every (validation only; never changes training).
 # Results: results/experiments/<id>/ (one directory per id; a changed spec under an existing id
-# is refused unless --force). Module 9 adds the reward-study entries here.
+# is refused unless --force). Module 9 added the reward-study entries (end of file).
 experiments:
   # --- in-distribution (trained on all five scenarios); reproduce the Module 6 / 7 main agents
   - id: q_learning_balanced
@@ -40,3 +40,25 @@ experiments:
     exclude_scenarios: [peak]
     eval_every: 50
     description: DQN, peak held out
+
+  # --- reward-design study (proposal RQ4, Module 9): the same agents trained under each preset.
+  # One factor changes: lambda = w_sla = w_drop (0.25 / 1 / 4); hyper-parameters fixed (default.yaml).
+  # The balanced pair above is the middle point and is reused unchanged.
+  - id: q_learning_cost_focused
+    agent: q_learning
+    preset: cost_focused
+    description: Q-Learning, all scenarios, cost_focused reward (lambda 0.25)
+  - id: dqn_cost_focused
+    agent: dqn
+    preset: cost_focused
+    eval_every: 50
+    description: DQN, all scenarios, cost_focused reward (lambda 0.25)
+  - id: q_learning_sla_focused
+    agent: q_learning
+    preset: sla_focused
+    description: Q-Learning, all scenarios, sla_focused reward (lambda 4)
+  - id: dqn_sla_focused
+    agent: dqn
+    preset: sla_focused
+    eval_every: 50
+    description: DQN, all scenarios, sla_focused reward (lambda 4)

@@ -99,3 +99,14 @@ Categories:
 | scripts/run_experiments.py, scripts/report_unseen.py | Original | Runner CLI; Tables 8.1–8.5 and Figures 8.1–8.3 (plot helpers imported from `train_q_learning.py`) |
 | tests/test_experiments.py | Original | 29 tests |
 | README.md | Original (modified) | Module 8 commands and section |
+
+## Module 9 — Reward-design study (2026-11-20)
+
+| File | Category | Notes |
+|---|---|---|
+| configs/experiments.yaml | Original (modified) | 4 entries: `{q_learning,dqn}_{cost_focused,sla_focused}`; Module 8 entries unchanged |
+| autoscale_rl/reward_study.py | Original | Study selection with one-factor check, YAML-vs-code preset guard, cross-scoring, paired diagonal check, exchange rates. The reference repository has one fixed reward and no reward study |
+| scripts/report_reward_study.py | Original | Tables 9.1–9.6 and Figures 9.1–9.3 (plot helpers imported from `train_q_learning.py`) |
+| autoscale_rl/experiments.py, scripts/run_experiments.py | Original (modified) | Fix: `run_experiments(..., baseline_holdouts=)`; the CLI passes every registry hold-out so `--only` no longer drops `static_p95_no_<x>` from `_baselines/`. Default behaviour unchanged |
+| tests/test_reward_study.py | Original | 13 tests |
+| README.md | Original (modified) | Module 9 commands and paragraph |

@@ -20,7 +20,8 @@ held out from training. No real cloud resources or paid services are used.
 | Q-Learning agent and training loop (`agents/q_learning.py`, `training.py`) | Done (Module 6) |
 | DQN agent (`agents/dqn.py`, `agents/dqn_config.py`) | Done (Module 7) |
 | Experiment runner + unseen-workload test (`experiments.py`, `configs/experiments.yaml`) | Done (Module 8) |
-| Reward study | Next |
+| Reward-design study (`reward_study.py`, 4 registry entries) | Done (Module 9) |
+| Final figures and report | Next |
 
 ## Setup
 
@@ -38,7 +39,7 @@ build and needs NumPy 1.x). `config` and `workloads` work without the `rl` extra
 ## Run
 
 ```bash
-python -m pytest -q                       # all tests (450)
+python -m pytest -q                       # all tests (463)
 python scripts/plot_workloads.py          # workload figure + statistics (Module 2)
 python scripts/check_simulator.py         # simulator / reward-preset calibration (Module 3)
 python scripts/check_env.py               # env checks, reference rollouts, figures (Module 4)
@@ -50,6 +51,8 @@ python scripts/train_dqn.py --eval-every 50          # train DQN 3 seeds; test v
 python scripts/run_experiments.py --list             # experiment registry (configs/experiments.yaml) and progress (Module 8)
 python scripts/run_experiments.py --jobs 4           # train + test every registry experiment -> results/experiments/<id>/ (resumable)
 python scripts/report_unseen.py                      # unseen-workload tables 8.1-8.5 + figures 8.1-8.3 (Module 8)
+python scripts/run_experiments.py --jobs 4 --only q_learning_cost_focused dqn_cost_focused q_learning_sla_focused dqn_sla_focused
+python scripts/report_reward_study.py                # reward-design study tables 9.1-9.6 + figures 9.1-9.3 (Module 9)
 ```
 
 ## Experiments
@@ -61,6 +64,11 @@ writes `results/experiments/<id>/` (an id whose spec or config changed is refuse
 finished seeds are kept, so a run resumes). The baselines, including a static baseline fitted
 without the held-out scenario, go to `results/experiments/_baselines/`. A held-out scenario is
 never used for training *or* validation, only for testing.
+
+The reward-design study (Module 9) is the same agents trained on all scenarios under each preset
+(`cost_focused`, `balanced`, `sla_focused`; only λ = `w_sla` = `w_drop` changes, hyper-parameters
+fixed). `report_reward_study.py` re-scores every test rollout under every preset (cross-scoring
+table) and checks that the YAML presets equal the code presets used for re-scoring.
 
 Generated tables, traces and figures go to `results/` (git-ignored; regenerate with the scripts).
 

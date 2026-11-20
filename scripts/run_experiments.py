@@ -39,7 +39,8 @@ def main(argv=None):
     a = ap.parse_args(argv)
 
     cfg = load_config(a.config)
-    specs = select(load_registry(a.registry), a.only)
+    registry = load_registry(a.registry)
+    specs = select(registry, a.only)
     if a.list:
         for s in specs:
             r = s.resolve(cfg)
@@ -49,7 +50,9 @@ def main(argv=None):
         return
     t0 = time.perf_counter()
     print(f"{len(specs)} experiment(s), {a.jobs} job(s) -> {a.root}")
-    rep = run_experiments(specs, cfg, a.root, jobs=a.jobs, force=a.force)
+    # baselines for every hold-out in the registry, so --only never drops a plan another report needs
+    holdouts = [s.exclude_scenarios for s in registry.values()]
+    rep = run_experiments(specs, cfg, a.root, jobs=a.jobs, force=a.force, baseline_holdouts=holdouts)
     print(f"trained {len(rep.trained)} (experiment, seed) runs in {rep.seconds:.0f} s; "
           f"kept {len(rep.skipped)}; total {time.perf_counter() - t0:.0f} s wall")
     for exp_id, res in rep.results.items():
