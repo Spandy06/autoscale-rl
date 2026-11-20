@@ -49,7 +49,7 @@ python scripts/tune_dqn.py                # DQN lr x gamma sweep on validation s
 python scripts/train_dqn.py --eval-every 50          # train DQN 3 seeds; test vs Q-Learning + baselines, tables P-V + 6 figures (Module 7; needs Module 6 agents)
 python scripts/run_experiments.py --list             # experiment registry (configs/experiments.yaml) and progress (Module 8)
 python scripts/run_experiments.py --jobs 4           # train + test every registry experiment -> results/experiments/<id>/ (resumable)
-python scripts/report_unseen.py                      # unseen-workload tables 8.1-8.4 + figures (Module 8)
+python scripts/report_unseen.py                      # unseen-workload tables 8.1-8.5 + figures 8.1-8.3 (Module 8)
 ```
 
 ## Experiments

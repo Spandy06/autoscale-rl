@@ -96,6 +96,6 @@ Categories:
 |---|---|---|
 | autoscale_rl/experiments.py | Original | `ExperimentSpec`, registry loader, per-experiment directories with spec fingerprint (no overwrite, resume), train → save → re-load → test per seed, baselines incl. static fitted without the held-out scenario, seed-level summaries, paired differences. No counterpart in the reference repository |
 | configs/experiments.yaml | Original | Registry: in-distribution Q-Learning/DQN, `spike` and `peak` held out for each agent |
-| scripts/run_experiments.py, scripts/report_unseen.py | Original | Runner CLI; Tables 8.1–8.4 and Figures 8.1–8.2 (plot helpers imported from `train_q_learning.py`) |
+| scripts/run_experiments.py, scripts/report_unseen.py | Original | Runner CLI; Tables 8.1–8.5 and Figures 8.1–8.3 (plot helpers imported from `train_q_learning.py`) |
 | tests/test_experiments.py | Original | 29 tests |
 | README.md | Original (modified) | Module 8 commands and section |

@@ -11,3 +11,4 @@ results/tables/
 results/traces/
 results/agents/
 results/experiments/
+.DS_Store
