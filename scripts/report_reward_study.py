@@ -289,7 +289,7 @@ def fig_frontier(S, study, agents, presets, scen, cfg, path, fig_title: str | No
             if sc == "all":
                 # Module 10 fix: points of one agent that (almost) coincide get ONE label ("DQN λ 1 / λ 4")
                 # instead of overlapping labels.
-                label_off = {("dqn", True): (4, -42), ("q_learning", True): (8, 6), ("dqn", False): (8, 6),
+                label_off = {("dqn", True): (2, -62), ("q_learning", True): (8, 6), ("dqn", False): (8, 6),
                              ("q_learning", False): (8, 6)}
                 labelled = shown if zoom else [presets[0]]
                 for x, y, ps in label_groups([(pts[p]["mean_servers_mean"], pts[p]["sla_pct_mean"], p)
