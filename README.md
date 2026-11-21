@@ -22,6 +22,7 @@ held out from training. No real cloud resources or paid services are used.
 | Experiment runner + unseen-workload test (`experiments.py`, `configs/experiments.yaml`) | Done (Module 8) |
 | Reward-design study (`reward_study.py`, 4 registry entries) | Done (Module 9) |
 | Final figures and consolidated results (`report.py`, `make_report_figures.py`) | Done (Module 10) |
+| Module 12 extras: cost-leaning preset (λ 0.5), change penalty w_chg 0.2 (`extras.py`, `configs/extras.yaml`, `configs/experiments_extras.yaml`) | Done (Module 12) |
 | Final report | Next |
 
 ## Setup
@@ -40,7 +41,7 @@ build and needs NumPy 1.x). `config` and `workloads` work without the `rl` extra
 ## Run
 
 ```bash
-python -m pytest -q                       # all tests (473)
+python -m pytest -q                       # all tests (488)
 python scripts/plot_workloads.py          # workload figure + statistics (Module 2)
 python scripts/check_simulator.py         # simulator / reward-preset calibration (Module 3)
 python scripts/check_env.py               # env checks, reference rollouts, figures (Module 4)
@@ -54,7 +55,8 @@ python scripts/run_experiments.py --jobs 4           # train + test every regist
 python scripts/report_unseen.py                      # unseen-workload tables 8.1-8.5 + figures 8.1-8.3 (Module 8)
 python scripts/run_experiments.py --jobs 4 --only q_learning_cost_focused dqn_cost_focused q_learning_sla_focused dqn_sla_focused
 python scripts/report_reward_study.py                # reward-design study tables 9.1-9.7 + figures 9.1-9.3 (Module 9)
-python scripts/make_report_figures.py                # report figures 1-9, tables 1-8 + A1-A3, consistency and quoted-number checks (Module 10)
+python scripts/run_experiments.py --config configs/extras.yaml --registry configs/experiments_extras.yaml --no-baselines --jobs 4
+python scripts/make_report_figures.py                # report figures 1-10, tables 1-10 + A1-A5, consistency and quoted-number checks (Modules 10, 12)
 ```
 
 ## Experiments
@@ -72,6 +74,14 @@ The reward-design study (Module 9) is the same agents trained on all scenarios u
 fixed). `report_reward_study.py` re-scores every test rollout under every preset (cross-scoring
 table) and checks that the YAML presets equal the code presets used for re-scoring.
 
+Module 12 extras (`configs/experiments_extras.yaml`) train the same agents under two more presets:
+`cost_leaning` (λ 0.5) and `balanced_chg` (balanced with `w_chg` 0.2). They run with
+`configs/extras.yaml`, an overlay (`extends: default.yaml`) that only adds the two presets, so
+`configs/default.yaml` — whose `reward` section is part of every registry fingerprint — is unchanged and
+the 10 registry experiments are not retrained (`run_experiments.py --list` shows `spec=same`).
+`--no-baselines` leaves `_baselines/` untouched. Returns of every policy under the extra presets are
+derived exactly from the logged counts (`autoscale_rl.extras.rescore`, checked in Table A5).
+
 Generated tables, traces and figures go to `results/` (git-ignored; regenerate with the scripts).
 
 ## Report figures and consolidated results
@@ -81,13 +91,15 @@ style and numbering, without training or loading any agent, and writes them to `
 (`figures/fig01_*.png` … `fig09_*.png`, `captions.md`, `report_tables.md`, `tables/*.csv`). It also checks that the
 regenerated numbers equal the tables of Modules 5–9 in `results/tables/` (Table A2) and that every number quoted in
 the feature reports, listed in `configs/report_claims.yaml`, is reproduced at its printed precision (Table A3); it exits
-with status 1 if either check fails.
+with status 1 if either check fails. When the Module 12 extras have run it adds Tables 9–10, A4–A5 and Figure 10;
+Tables 1–8 and A1–A3 do not depend on them.
 
 ## Configuration
 
 `configs/default.yaml` holds every setting: `seed`, `cluster`, `workload`, `simulator`, `reward`
 (three presets), `env`, `baselines`, `evaluation`, `q_learning`, `training`, `dqn`. `autoscale_rl.config.load_config(path)` validates it
-(unknown keys and inconsistent values raise).
+(unknown keys and inconsistent values raise). A config file may start with `extends: <file>` to load
+another config and override or add keys (deep merge; used by `configs/extras.yaml`).
 
 ## Evaluating a policy
 

@@ -1,0 +1,16 @@
+# Module 12 extras: configs/default.yaml plus two reward presets. Used ONLY with
+# configs/experiments_extras.yaml:
+#   python scripts/run_experiments.py --config configs/extras.yaml --registry configs/experiments_extras.yaml --no-baselines
+# Why a separate file: every registry fingerprint (results/experiments/<id>/spec.json) stores the whole
+# reward section of the config it was trained with, so adding presets to default.yaml would mark the
+# 10 Module 6-9 experiments as changed. default.yaml stays untouched; this overlay is merged on top of it
+# (autoscale_rl.config.read_config_dict). Each preset must equal reward.EXTRA_PRESETS
+# (reward_study.check_preset_consistency).
+extends: default.yaml
+
+reward:
+  presets:
+    # milder cost-leaning reward: lambda = w_sla = w_drop = 0.5 (one SLA-violation step = 10 server-steps)
+    cost_leaning: {w_cost: 1.0, w_sla: 0.5, w_over: 0.1, w_chg: 0.05, w_drop: 0.5}
+    # oscillation study: balanced with a 4x change penalty (one scaling request = 4 server-steps)
+    balanced_chg: {w_cost: 1.0, w_sla: 1.0, w_over: 0.1, w_chg: 0.2, w_drop: 1.0}

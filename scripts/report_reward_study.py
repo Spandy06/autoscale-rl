@@ -357,6 +357,7 @@ def fig_rollout(root, study, agents, presets, cfg, sc, path, fig_title: str | No
         ax.legend(loc="upper left", frameon=False, fontsize=8, ncol=2)
         tq.style(ax)
     axes[-1].set_xlabel("hour of day")
+    tq.hour_axis(axes[-1])
     if fig_title == "default":
         fig_title = (f"Figure 9.2 — '{sc}' test trace {k}: demand and SLA capacity (servers × {cl.server_capacity:g} × "
                      f"{cl.sla_util:g}) under each training preset")

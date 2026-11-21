@@ -68,12 +68,25 @@ PRESET_LAMBDAS = {"cost_focused": 0.25, "balanced": 1.0, "sla_focused": 4.0}
 REWARD_PRESETS: dict[str, RewardConfig] = {k: _performance_preset(v) for k, v in PRESET_LAMBDAS.items()}
 DEFAULT_PRESET = "balanced"
 
+# Module 12 extras. Kept OUT of REWARD_PRESETS on purpose: REWARD_PRESETS are the study presets every
+# rollout is scored under (return_<preset> columns) and must equal configs/default.yaml, whose reward
+# section is part of every registry fingerprint. Extras live in configs/extras.yaml (extends default.yaml);
+# returns under them are derived exactly from the logged counts (autoscale_rl.extras.rescore).
+#   cost_leaning:  lambda = w_sla = w_drop = 0.5 (one SLA-violation step = 10 server-steps)
+#   balanced_chg:  balanced with w_chg = 0.2 instead of 0.05 (one scaling request = 4 server-steps)
+EXTRA_PRESETS: dict[str, RewardConfig] = {
+    "cost_leaning": _performance_preset(0.5),
+    "balanced_chg": RewardConfig(w_cost=1.0, w_sla=1.0, w_over=0.1, w_chg=0.2, w_drop=1.0),
+}
+KNOWN_PRESETS: dict[str, RewardConfig] = {**REWARD_PRESETS, **EXTRA_PRESETS}
+
 
 def reward_preset(name: str) -> RewardConfig:
+    """A study preset or a Module 12 extra preset by name."""
     try:
-        return REWARD_PRESETS[name]
+        return KNOWN_PRESETS[name]
     except KeyError:
-        raise ValueError(f"unknown reward preset {name!r}; choose from {sorted(REWARD_PRESETS)}") from None
+        raise ValueError(f"unknown reward preset {name!r}; choose from {sorted(KNOWN_PRESETS)}") from None
 
 
 def compute_reward(

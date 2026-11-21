@@ -267,6 +267,15 @@ def prepare(spec: ResolvedSpec, cfg, root: str | Path, *, force: bool = False) -
     return d
 
 
+def fingerprint_status(spec: ResolvedSpec, cfg, root: str | Path) -> str:
+    """``new`` (no spec.json yet), ``same`` (stored fingerprint equals this spec + config: results are kept
+    and nothing retrains) or ``CHANGED`` (a run would raise ExperimentConflict). Module 12, for --list."""
+    sj = experiment_dir(root, spec.id) / "spec.json"
+    if not sj.exists():
+        return "new"
+    return "same" if _comparable(json.loads(sj.read_text())) == _comparable(fingerprint(spec, cfg)) else "CHANGED"
+
+
 def is_done(root: str | Path, exp_id: str, seed: int) -> bool:
     return (seed_dir(root, exp_id, seed) / "done.json").exists()
 

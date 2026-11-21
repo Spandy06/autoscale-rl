@@ -123,3 +123,21 @@ Categories:
 | tests/test_report.py | Original | 10 tests |
 | README.md | Original (modified) | Module 10 command and section; test count; Module 9 table range corrected to 9.1–9.7 |
 | CONTRIBUTIONS.md | Original (modified) | This section; Module 9 table range corrected to 9.1–9.7 |
+
+## Module 12 — Extras: cost-leaning reward and change penalty (2026-11-20)
+
+| File | Category | Notes |
+|---|---|---|
+| autoscale_rl/reward.py | Original (modified) | `EXTRA_PRESETS` (`cost_leaning` λ 0.5; `balanced_chg` w_chg 0.2) and `KNOWN_PRESETS`; `reward_preset()` accepts both. `REWARD_PRESETS` (the study presets) unchanged |
+| autoscale_rl/env_config.py | Original (modified) | `reward_preset` checked against `KNOWN_PRESETS` |
+| autoscale_rl/config.py | Original (modified) | `extends: <file>` overlay with deep merge (`read_config_dict`); files without it load exactly as before |
+| autoscale_rl/reward_study.py | Original (modified) | `check_preset_consistency` also accepts the extra presets when they equal the code definition; unchanged for configs/default.yaml |
+| autoscale_rl/experiments.py | Original (modified) | `fingerprint_status` (new / same / CHANGED) for `--list` |
+| autoscale_rl/extras.py | Original | Exact rescoring of logged episodes under any reward weights, rescoring check, paired metrics, setup check |
+| configs/extras.yaml, configs/experiments_extras.yaml | Original | Overlay with the two presets; 4 extras experiments (same agents, seeds, episodes, hyper-parameters) |
+| scripts/run_experiments.py | Original (modified) | `--no-baselines`; preset guard at start; `--list` shows `spec=`; summary line shows the own-preset return |
+| scripts/make_report_figures.py | Original (modified) | Tables 9–10, A4–A5 and Figure 10 when the extras have run; claims checked on the summary extended with the extras. Tables 1–8 and A1–A3 unchanged |
+| scripts/train_q_learning.py, scripts/train_dqn.py, scripts/report_reward_study.py | Original (modified) | `hour_axis`: rollout figures (report Figures 4, 5, 8; module Figures 6.4–6.5, 7.4–7.5, 9.2) have ticks every 3 h from 0 to 24. No number changes |
+| tests/test_extras.py | Original | 15 tests |
+| README.md | Original (modified) | Module 12 commands and paragraphs; test count 488 |
+| CONTRIBUTIONS.md | Original (modified) | This section |

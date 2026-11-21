@@ -1,0 +1,25 @@
+# Module 12 extras registry. Run with configs/extras.yaml (see that file); never with default.yaml.
+# Same agents, seeds, episodes and hyper-parameters as configs/experiments.yaml; only the reward preset
+# differs. Results go to results/experiments/<id>/ next to the 10 registry experiments (distinct ids).
+experiments:
+  # --- cost-leaning reward (lambda 0.5): between cost_focused (0.25, collapses) and balanced (1)
+  - id: q_learning_cost_leaning
+    agent: q_learning
+    preset: cost_leaning
+    description: Q-Learning, all scenarios, cost_leaning reward (lambda 0.5)
+  - id: dqn_cost_leaning
+    agent: dqn
+    preset: cost_leaning
+    eval_every: 50
+    description: DQN, all scenarios, cost_leaning reward (lambda 0.5)
+
+  # --- oscillation: balanced with w_chg 0.2 instead of 0.05
+  - id: q_learning_balanced_chg
+    agent: q_learning
+    preset: balanced_chg
+    description: Q-Learning, all scenarios, balanced reward with w_chg 0.2
+  - id: dqn_balanced_chg
+    agent: dqn
+    preset: balanced_chg
+    eval_every: 50
+    description: DQN, all scenarios, balanced reward with w_chg 0.2

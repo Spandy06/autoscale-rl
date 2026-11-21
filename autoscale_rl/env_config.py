@@ -18,7 +18,7 @@ from typing import Any, Mapping
 import numpy as np
 
 from .observation import ObservationConfig
-from .reward import DEFAULT_PRESET, REWARD_PRESETS
+from .reward import DEFAULT_PRESET, KNOWN_PRESETS
 from .simulator import _read_yaml
 from .workloads import SCENARIOS
 
@@ -29,7 +29,7 @@ INITIAL_SERVER_MODES = ("required", "min", "max")
 class EnvConfig:
     """Environment settings (YAML section ``env:``).
 
-    reward_preset: name of a preset in reward.REWARD_PRESETS (ignored if a RewardConfig
+    reward_preset: name of a preset in reward.KNOWN_PRESETS (study + Module 12 extras; ignored if a RewardConfig
         is passed to the env directly).
     initial_servers: "required" (= required_servers(d_0)), "min", "max", or an int.
     exclude_scenarios: scenarios never sampled for *training* resets (unseen-workload test).
@@ -42,8 +42,8 @@ class EnvConfig:
     observation: ObservationConfig = field(default_factory=ObservationConfig)
 
     def __post_init__(self) -> None:
-        if self.reward_preset not in REWARD_PRESETS:
-            raise ValueError(f"unknown reward_preset {self.reward_preset!r}; choose from {sorted(REWARD_PRESETS)}")
+        if self.reward_preset not in KNOWN_PRESETS:
+            raise ValueError(f"unknown reward_preset {self.reward_preset!r}; choose from {sorted(KNOWN_PRESETS)}")
         init = self.initial_servers
         if isinstance(init, bool) or not (
             init in INITIAL_SERVER_MODES or isinstance(init, (numbers.Integral, np.integer))

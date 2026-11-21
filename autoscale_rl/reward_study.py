@@ -22,7 +22,7 @@ from typing import Mapping, Sequence
 import pandas as pd
 
 from .experiments import AGENTS, ResolvedSpec, paired_difference, per_trace
-from .reward import REWARD_PRESETS
+from .reward import EXTRA_PRESETS, REWARD_PRESETS
 
 
 def preset_order(cfg) -> list[str]:
@@ -33,13 +33,19 @@ def preset_order(cfg) -> list[str]:
 def check_preset_consistency(cfg) -> None:
     """The env trains on ``cfg.reward.presets`` (YAML) while the evaluation harness scores every rollout
     under the code presets ``reward.REWARD_PRESETS`` (the ``return_<preset>`` columns). The cross-scoring
-    table is only meaningful if both are the same weights; raise otherwise."""
+    table is only meaningful if both are the same weights; raise otherwise.
+
+    Module 12: a YAML may also carry the extra presets of ``reward.EXTRA_PRESETS`` (configs/extras.yaml);
+    each must equal its code definition, because returns under them are derived from the code weights
+    (``extras.rescore``). For configs/default.yaml (no extras) the check is exactly the Module 9 one."""
     yaml_p = {k: v.to_dict() for k, v in cfg.reward.presets.items()}
     code_p = {k: v.to_dict() for k, v in REWARD_PRESETS.items()}
-    if yaml_p != code_p:
-        diff = sorted(k for k in set(yaml_p) | set(code_p) if yaml_p.get(k) != code_p.get(k))
+    extra_p = {k: v.to_dict() for k, v in EXTRA_PRESETS.items()}
+    expected = {**code_p, **{k: extra_p[k] for k in yaml_p if k in extra_p}}
+    if yaml_p != expected:
+        diff = sorted(k for k in set(yaml_p) | set(expected) if yaml_p.get(k) != expected.get(k))
         raise ValueError(
-            "reward.presets in the YAML differ from reward.REWARD_PRESETS for "
+            "reward.presets in the YAML differ from reward.REWARD_PRESETS (or reward.EXTRA_PRESETS) for "
             f"{diff}; return_<preset> columns would not match the training reward. Edit both together.")
 
 

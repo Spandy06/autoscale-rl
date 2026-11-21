@@ -255,6 +255,7 @@ def fig_rollout(trs: dict, cluster, path, title):
         tq.style(ax)
         ax.legend(loc="upper left", frameon=False, fontsize=8, ncol=4)
     axes[3].set_xlabel("hour of day")
+    tq.hour_axis(axes[3])
     axes[0].set_title(title, loc="left", fontsize=11)
     fig.tight_layout()
     fig.savefig(path, dpi=150)

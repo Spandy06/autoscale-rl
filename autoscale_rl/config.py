@@ -225,14 +225,41 @@ def config_from_dict(raw: Mapping[str, Any] | None) -> ProjectConfig:
     )
 
 
+def _deep_merge(base: Mapping[str, Any], over: Mapping[str, Any]) -> dict[str, Any]:
+    """``over`` on top of ``base``: nested mappings are merged key by key, anything else replaces."""
+    out = dict(base)
+    for k, v in over.items():
+        out[k] = _deep_merge(out[k], v) if isinstance(v, Mapping) and isinstance(out.get(k), Mapping) else v
+    return out
+
+
+def read_config_dict(path: str | Path, _seen: tuple[Path, ...] = ()) -> dict[str, Any]:
+    """The YAML-shaped dict of a config file, with ``extends: <file>`` resolved (Module 12).
+
+    ``extends`` names another config file (relative to this one); this file's keys are deep-merged on top
+    of it, so an overlay only lists what it adds or changes (e.g. configs/extras.yaml adds two reward
+    presets to configs/default.yaml). Chains are allowed, cycles raise."""
+    path = Path(path).resolve()
+    if path in _seen:
+        raise ValueError(f"config 'extends' cycle: {' -> '.join(str(p) for p in _seen + (path,))}")
+    raw = yaml.safe_load(path.read_text()) or {}
+    if not isinstance(raw, Mapping):
+        raise ValueError(f"{path}: top level must be a mapping")
+    raw = dict(raw)
+    base = raw.pop("extends", None)
+    if base is None:
+        return raw
+    if not isinstance(base, str) or not base:
+        raise ValueError(f"{path}: 'extends' must be a file name")
+    return _deep_merge(read_config_dict(path.parent / base, _seen + (path,)), raw)
+
+
 def load_config(path: str | Path | None = None) -> ProjectConfig:
     """Load a YAML config; missing keys fall back to defaults, unknown keys raise.
 
     ``path=None`` returns the code defaults (equal to configs/default.yaml, which is tested).
+    A top-level ``extends: <file>`` loads that file first and merges this one on top (Module 12).
     """
     if path is None:
         return ProjectConfig()
-    raw = yaml.safe_load(Path(path).read_text()) or {}
-    if not isinstance(raw, Mapping):
-        raise ValueError(f"{path}: top level must be a mapping")
-    return config_from_dict(raw)
+    return config_from_dict(read_config_dict(path))

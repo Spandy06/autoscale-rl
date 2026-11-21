@@ -102,6 +102,13 @@ def agent_summary(episodes: pd.DataFrame, metrics) -> pd.DataFrame:
 
 
 # ------------------------------------------------------------------ figures
+def hour_axis(ax, hours: float = 24.0, every: int = 3):
+    """x-axis of a one-day rollout: ticks every ``every`` hours from 0 to ``hours`` (no '25'), range 0-24.
+    Module 12 fix for report Figures 4, 5 and 8 (matplotlib's auto ticks were 0, 5, ..., 25)."""
+    ax.set_xticks(range(0, int(hours) + 1, every))
+    ax.set_xlim(0, hours)
+
+
 def style(ax):
     ax.grid(True, color=GRID, lw=0.8)
     ax.set_axisbelow(True)
@@ -237,6 +244,7 @@ def fig_rollout(tr_a, tr_t, cluster, path, title):
             label=f"threshold (total {tr_t['reward'].sum():.1f})")
     ax.set_ylabel("cumulative reward")
     ax.set_xlabel("hour of day")
+    hour_axis(ax)
     for ax in axes:
         style(ax)
         ax.legend(loc="upper left", frameon=False, fontsize=8, ncol=3)
