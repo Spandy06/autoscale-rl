@@ -1,0 +1,189 @@
+# Numbers quoted in the Module 5-9 feature reports (project docs claude/Feature_Report_Module_<n>_*.md),
+# re-derived from results/ by scripts/make_report_figures.py (autoscale_rl.report.check_claims) and
+# compared at the printed precision. Every number is on the test traces (2**30 + i).
+#
+# Each claim has exactly one query:
+#   summary:   {policy, metric, scenario: all, stat: mean|std}   agents: over training seeds; baselines: over traces
+#   paired:    {a, b, metric, scenario: all, stat: mean|median|lo|hi|wins|losses}   a - b on identical traces
+#   reference: {policy, metric}                                  Module 9 reference allocations (simulator only)
+# Policy ids: registry experiment ids (configs/experiments.yaml) or baseline names (results/experiments/_baselines).
+# quoted: the number exactly as printed (ASCII minus). Module 10, original.
+claims:
+  # ---------------------------------------------------------------- Module 5: baselines (Feature report 5, Section 8)
+  - {id: m5-thr-sla, source: "FR5 §8 table, threshold all", quoted: "1.7", summary: {policy: threshold, metric: sla_pct}}
+  - {id: m5-thr-drop, source: "FR5 §8 table, threshold all", quoted: "0.55", summary: {policy: threshold, metric: dropped_pct}}
+  - {id: m5-thr-srv, source: "FR5 §8 table, threshold all", quoted: "10.20", summary: {policy: threshold, metric: mean_servers}}
+  - {id: m5-thr-cpu, source: "FR5 §8 table, threshold all", quoted: "0.56", summary: {policy: threshold, metric: mean_cpu_util}}
+  - {id: m5-thr-act, source: "FR5 §8 table, threshold all", quoted: "18.9", summary: {policy: threshold, metric: scaling_actions}}
+  - {id: m5-thr-excess, source: "FR5 §8 table, threshold all", quoted: "2.93", summary: {policy: threshold, metric: mean_excess_servers}}
+  - {id: m5-thr-rbal, source: "FR5 §8 table, threshold all", quoted: "-153.5", summary: {policy: threshold, metric: return_balanced}}
+  - {id: m5-thr-steady-srv, source: "FR5 §8 table, threshold steady", quoted: "12.64", summary: {policy: threshold, scenario: steady, metric: mean_servers}}
+  - {id: m5-thr-steady-act, source: "FR5 §8 table, threshold steady", quoted: "2.9", summary: {policy: threshold, scenario: steady, metric: scaling_actions}}
+  - {id: m5-thr-spike-sla, source: "FR5 §8 table, threshold spike", quoted: "8.0", summary: {policy: threshold, scenario: spike, metric: sla_pct}}
+  - {id: m5-thr-spike-drop, source: "FR5 §8 table, threshold spike", quoted: "2.76", summary: {policy: threshold, scenario: spike, metric: dropped_pct}}
+  - {id: m5-thr-spike-act, source: "FR5 §8 table, threshold spike", quoted: "55.6", summary: {policy: threshold, scenario: spike, metric: scaling_actions}}
+  - {id: m5-p95-sla, source: "FR5 §8 table, static-p95 all", quoted: "1.8", summary: {policy: static_p95, metric: sla_pct}}
+  - {id: m5-p95-drop, source: "FR5 §8 table, static-p95 all", quoted: "0.02", summary: {policy: static_p95, metric: dropped_pct}}
+  - {id: m5-p95-srv, source: "FR5 §8 table, static-p95 all", quoted: "11.40", summary: {policy: static_p95, metric: mean_servers}}
+  - {id: m5-p95-rbal, source: "FR5 §8 table, static-p95 all", quoted: "-174.3", summary: {policy: static_p95, metric: return_balanced}}
+  - {id: m5-max-rbal, source: "FR5 §8 table, static-max all", quoted: "-302.8", summary: {policy: static_max, metric: return_balanced}}
+  - {id: m5-rnd-sla, source: "FR5 §8 table, random all", quoted: "32.0", summary: {policy: random, metric: sla_pct}}
+  - {id: m5-rnd-drop, source: "FR5 §8 table, random all", quoted: "12.23", summary: {policy: random, metric: dropped_pct}}
+  - {id: m5-rnd-rbal, source: "FR5 §8 table, random all", quoted: "-261.8", summary: {policy: random, metric: return_balanced}}
+  - {id: m5-thr-rcost, source: "FR5 §8 preset table, threshold", quoted: "-149.4", summary: {policy: threshold, metric: return_cost_focused}}
+  - {id: m5-thr-rsla, source: "FR5 §8 preset table, threshold", quoted: "-170.0", summary: {policy: threshold, metric: return_sla_focused}}
+  - {id: m5-p95-rcost, source: "FR5 §8 preset table, static-p95", quoted: "-170.4", summary: {policy: static_p95, metric: return_cost_focused}}
+  - {id: m5-p95-rsla, source: "FR5 §8 preset table, static-p95", quoted: "-190.3", summary: {policy: static_p95, metric: return_sla_focused}}
+  - {id: m5-rnd-rcost, source: "FR5 §8 preset table, random", quoted: "-182.5", summary: {policy: random, metric: return_cost_focused}}
+  - {id: m5-rnd-rsla, source: "FR5 §8 preset table, random", quoted: "-579.1", summary: {policy: random, metric: return_sla_focused}}
+
+  # ---------------------------------------------------------------- Module 6: Q-Learning (balanced) (Feature report 6, Tables 2-3)
+  - {id: m6-ql-rbal, source: "FR6 Table 2", quoted: "-145.3", summary: {policy: q_learning_balanced, metric: return_balanced}}
+  - {id: m6-ql-rbal-std, source: "FR6 Table 2 (± over training seeds)", quoted: "4.3", summary: {policy: q_learning_balanced, metric: return_balanced, stat: std}}
+  - {id: m6-ql-sla, source: "FR6 Table 2", quoted: "6.2", summary: {policy: q_learning_balanced, metric: sla_pct}}
+  - {id: m6-ql-drop, source: "FR6 Table 2", quoted: "2.98", summary: {policy: q_learning_balanced, metric: dropped_pct}}
+  - {id: m6-ql-srv, source: "FR6 Table 2", quoted: "8.19", summary: {policy: q_learning_balanced, metric: mean_servers}}
+  - {id: m6-ql-cost, source: "FR6 Table 2 (server-steps/day)", quoted: "2359", summary: {policy: q_learning_balanced, metric: cost}}
+  - {id: m6-ql-act, source: "FR6 Table 2", quoted: "127.7", summary: {policy: q_learning_balanced, metric: scaling_actions}}
+  - {id: m6-thr-cost, source: "FR6 Table 2 (server-steps/day)", quoted: "2937", summary: {policy: threshold, metric: cost}}
+  - {id: m6-ql-excess, source: "FR6 §4 text (excess servers)", quoted: "1.15", summary: {policy: q_learning_balanced, metric: mean_excess_servers}}
+  - {id: m6-ql-rsla, source: "FR6 §4 re-scoring", quoted: "-207.7", summary: {policy: q_learning_balanced, metric: return_sla_focused}}
+  - {id: m6-ql-rcost, source: "FR6 §4 re-scoring", quoted: "-129.7", summary: {policy: q_learning_balanced, metric: return_cost_focused}}
+  - {id: m6-ql-steady, source: "FR6 Table 3", quoted: "-171.0", summary: {policy: q_learning_balanced, scenario: steady, metric: return_balanced}}
+  - {id: m6-ql-gradual, source: "FR6 Table 3", quoted: "-174.7", summary: {policy: q_learning_balanced, scenario: gradual, metric: return_balanced}}
+  - {id: m6-ql-spike, source: "FR6 Table 3", quoted: "-173.5", summary: {policy: q_learning_balanced, scenario: spike, metric: return_balanced}}
+  - {id: m6-ql-peak, source: "FR6 Table 3", quoted: "-161.1", summary: {policy: q_learning_balanced, scenario: peak, metric: return_balanced}}
+  - {id: m6-ql-low, source: "FR6 Table 3", quoted: "-46.3", summary: {policy: q_learning_balanced, scenario: low, metric: return_balanced}}
+  - {id: m6-ql-spike-sla, source: "FR6 Table 3 / §4", quoted: "16.3", summary: {policy: q_learning_balanced, scenario: spike, metric: sla_pct}}
+  - {id: m6-ql-spike-drop, source: "FR6 §4 weaknesses", quoted: "10.9", summary: {policy: q_learning_balanced, scenario: spike, metric: dropped_pct}}
+  - {id: m6-thr-steady, source: "FR6 Table 3", quoted: "-182.1", summary: {policy: threshold, scenario: steady, metric: return_balanced}}
+  - {id: m6-thr-gradual, source: "FR6 Table 3", quoted: "-195.6", summary: {policy: threshold, scenario: gradual, metric: return_balanced}}
+  - {id: m6-thr-spike, source: "FR6 Table 3", quoted: "-173.2", summary: {policy: threshold, scenario: spike, metric: return_balanced}}
+  - {id: m6-thr-peak, source: "FR6 Table 3", quoted: "-170.8", summary: {policy: threshold, scenario: peak, metric: return_balanced}}
+  - {id: m6-thr-low, source: "FR6 Table 3", quoted: "-45.9", summary: {policy: threshold, scenario: low, metric: return_balanced}}
+  - {id: m6-p95-steady, source: "FR6 Table 3", quoted: "-173.2", summary: {policy: static_p95, scenario: steady, metric: return_balanced}}
+  - {id: m6-p95-gradual, source: "FR6 Table 3", quoted: "-209.4", summary: {policy: static_p95, scenario: gradual, metric: return_balanced}}
+  - {id: m6-p95-spike, source: "FR6 Table 3 (and FR5 §8)", quoted: "-257.1", summary: {policy: static_p95, scenario: spike, metric: return_balanced}}
+  - {id: m6-p95-peak, source: "FR6 Table 3", quoted: "-187.5", summary: {policy: static_p95, scenario: peak, metric: return_balanced}}
+  - {id: m6-p95-low, source: "FR6 Table 3", quoted: "-44.4", summary: {policy: static_p95, scenario: low, metric: return_balanced}}
+
+  # ---------------------------------------------------------------- Module 7: DQN (balanced) (Feature report 7, Tables 7.2-7.4)
+  - {id: m7-dqn-rbal, source: "FR7 Table 7.2", quoted: "-129.6", summary: {policy: dqn_balanced, metric: return_balanced}}
+  - {id: m7-dqn-rbal-std, source: "FR7 Table 7.2 (± over training seeds)", quoted: "0.7", summary: {policy: dqn_balanced, metric: return_balanced, stat: std}}
+  - {id: m7-dqn-sla, source: "FR7 Table 7.2", quoted: "3.5", summary: {policy: dqn_balanced, metric: sla_pct}}
+  - {id: m7-dqn-drop, source: "FR7 Table 7.2", quoted: "1.24", summary: {policy: dqn_balanced, metric: dropped_pct}}
+  - {id: m7-dqn-srv, source: "FR7 Table 7.2", quoted: "8.06", summary: {policy: dqn_balanced, metric: mean_servers}}
+  - {id: m7-dqn-act, source: "FR7 Table 7.2", quoted: "41.6", summary: {policy: dqn_balanced, metric: scaling_actions}}
+  - {id: m7-dqn-undone, source: "FR7 Table 7.2", quoted: "5", summary: {policy: dqn_balanced, metric: reversal_pct}}
+  - {id: m7-ql-undone, source: "FR7 Table 7.2", quoted: "48", summary: {policy: q_learning_balanced, metric: reversal_pct}}
+  - {id: m7-thr-undone, source: "FR7 Table 7.2", quoted: "2", summary: {policy: threshold, metric: reversal_pct}}
+  - {id: m7-dqn-steady, source: "FR7 Table 7.3", quoted: "-158.5", summary: {policy: dqn_balanced, scenario: steady, metric: return_balanced}}
+  - {id: m7-dqn-gradual, source: "FR7 Table 7.3", quoted: "-153.5", summary: {policy: dqn_balanced, scenario: gradual, metric: return_balanced}}
+  - {id: m7-dqn-spike, source: "FR7 Table 7.3", quoted: "-151.2", summary: {policy: dqn_balanced, scenario: spike, metric: return_balanced}}
+  - {id: m7-dqn-peak, source: "FR7 Table 7.3", quoted: "-141.0", summary: {policy: dqn_balanced, scenario: peak, metric: return_balanced}}
+  - {id: m7-dqn-low, source: "FR7 Table 7.3", quoted: "-43.9", summary: {policy: dqn_balanced, scenario: low, metric: return_balanced}}
+  - {id: m7-dqn-steady-sla, source: "FR7 Table 7.3", quoted: "1.3", summary: {policy: dqn_balanced, scenario: steady, metric: sla_pct}}
+  - {id: m7-dqn-gradual-sla, source: "FR7 Table 7.3", quoted: "1.6", summary: {policy: dqn_balanced, scenario: gradual, metric: sla_pct}}
+  - {id: m7-dqn-spike-sla, source: "FR7 Table 7.3", quoted: "12.0", summary: {policy: dqn_balanced, scenario: spike, metric: sla_pct}}
+  - {id: m7-dqn-peak-sla, source: "FR7 Table 7.3", quoted: "2.0", summary: {policy: dqn_balanced, scenario: peak, metric: sla_pct}}
+  - {id: m7-dqn-low-sla, source: "FR7 Table 7.3", quoted: "0.8", summary: {policy: dqn_balanced, scenario: low, metric: sla_pct}}
+  - {id: m7-dqn-spike-drop, source: "FR7 §5 spikes", quoted: "6.2", summary: {policy: dqn_balanced, scenario: spike, metric: dropped_pct}}
+  - {id: m7-p95-spike, source: "FR7 Table 7.3 (FR5/FR6 print -257.1)", quoted: "-257.2", summary: {policy: static_p95, scenario: spike, metric: return_balanced}}
+  - {id: m7-dqn-rsla, source: "FR7 §5 re-scoring", quoted: "-163.6", summary: {policy: dqn_balanced, metric: return_sla_focused}}
+  - {id: m7-dqn-cpu, source: "FR7 §5 (mean CPU load near 0.69)", quoted: "0.69", summary: {policy: dqn_balanced, metric: mean_cpu_util}}
+  - {id: m7-pair-ql, source: "FR7 Table 7.4 DQN - Q-Learning", quoted: "15.7", paired: {a: dqn_balanced, b: q_learning_balanced, metric: return_balanced}}
+  - {id: m7-pair-ql-lo, source: "FR7 Table 7.4 DQN - Q-Learning", quoted: "11.5", paired: {a: dqn_balanced, b: q_learning_balanced, metric: return_balanced, stat: lo}}
+  - {id: m7-pair-ql-hi, source: "FR7 Table 7.4 DQN - Q-Learning", quoted: "19.9", paired: {a: dqn_balanced, b: q_learning_balanced, metric: return_balanced, stat: hi}}
+  - {id: m7-pair-ql-wins, source: "FR7 Table 7.4 DQN - Q-Learning", quoted: "48", paired: {a: dqn_balanced, b: q_learning_balanced, metric: return_balanced, stat: wins}}
+  - {id: m7-pair-thr, source: "FR7 Table 7.4 DQN - threshold", quoted: "23.9", paired: {a: dqn_balanced, b: threshold, metric: return_balanced}}
+  - {id: m7-pair-thr-lo, source: "FR7 Table 7.4 DQN - threshold", quoted: "18.7", paired: {a: dqn_balanced, b: threshold, metric: return_balanced, stat: lo}}
+  - {id: m7-pair-thr-hi, source: "FR7 Table 7.4 DQN - threshold", quoted: "29.1", paired: {a: dqn_balanced, b: threshold, metric: return_balanced, stat: hi}}
+  - {id: m7-pair-thr-wins, source: "FR7 Table 7.4 DQN - threshold", quoted: "48", paired: {a: dqn_balanced, b: threshold, metric: return_balanced, stat: wins}}
+  - {id: m7-pair-p95, source: "FR7 Table 7.4 DQN - static p95", quoted: "44.7", paired: {a: dqn_balanced, b: static_p95, metric: return_balanced}}
+  - {id: m7-pair-p95-lo, source: "FR7 Table 7.4 DQN - static p95", quoted: "33.3", paired: {a: dqn_balanced, b: static_p95, metric: return_balanced, stat: lo}}
+  - {id: m7-pair-p95-hi, source: "FR7 Table 7.4 DQN - static p95", quoted: "56.2", paired: {a: dqn_balanced, b: static_p95, metric: return_balanced, stat: hi}}
+  - {id: m7-pair-p95-wins, source: "FR7 Table 7.4 DQN - static p95", quoted: "41", paired: {a: dqn_balanced, b: static_p95, metric: return_balanced, stat: wins}}
+
+  # ---------------------------------------------------------------- Module 8: unseen workloads (Feature report 8, Tables 1-2)
+  - {id: m8-dqn-nospike-r, source: "FR8 Table 1", quoted: "-151.8", summary: {policy: dqn_balanced_no_spike, scenario: spike, metric: return_balanced}}
+  - {id: m8-dqn-nospike-r-std, source: "FR8 Table 1", quoted: "0.5", summary: {policy: dqn_balanced_no_spike, scenario: spike, metric: return_balanced, stat: std}}
+  - {id: m8-dqn-nospike-sla, source: "FR8 Table 1", quoted: "12.3", summary: {policy: dqn_balanced_no_spike, scenario: spike, metric: sla_pct}}
+  - {id: m8-dqn-nospike-srv, source: "FR8 Table 1", quoted: "7.27", summary: {policy: dqn_balanced_no_spike, scenario: spike, metric: mean_servers}}
+  - {id: m8-ql-nospike-r, source: "FR8 Table 1", quoted: "-184.5", summary: {policy: q_learning_balanced_no_spike, scenario: spike, metric: return_balanced}}
+  - {id: m8-ql-nospike-r-std, source: "FR8 Table 1", quoted: "29.3", summary: {policy: q_learning_balanced_no_spike, scenario: spike, metric: return_balanced, stat: std}}
+  - {id: m8-dqn-nopeak-r, source: "FR8 Table 1", quoted: "-143.5", summary: {policy: dqn_balanced_no_peak, scenario: peak, metric: return_balanced}}
+  - {id: m8-dqn-nopeak-sla, source: "FR8 Table 1", quoted: "3.5", summary: {policy: dqn_balanced_no_peak, scenario: peak, metric: sla_pct}}
+  - {id: m8-ql-nopeak-r, source: "FR8 Table 1", quoted: "-160.1", summary: {policy: q_learning_balanced_no_peak, scenario: peak, metric: return_balanced}}
+  - {id: m8-p95-nospike-r, source: "FR8 Table 1", quoted: "-226.2", summary: {policy: static_p95_no_spike, scenario: spike, metric: return_balanced}}
+  - {id: m8-p95-nopeak-r, source: "FR8 Table 1", quoted: "-197.3", summary: {policy: static_p95_no_peak, scenario: peak, metric: return_balanced}}
+  - {id: m8-pair-dqn-spike, source: "FR8 Table 2", quoted: "-0.6", paired: {a: dqn_balanced_no_spike, b: dqn_balanced, metric: return_balanced, scenario: spike}}
+  - {id: m8-pair-dqn-spike-lo, source: "FR8 Table 2", quoted: "-1.6", paired: {a: dqn_balanced_no_spike, b: dqn_balanced, metric: return_balanced, scenario: spike, stat: lo}}
+  - {id: m8-pair-dqn-spike-hi, source: "FR8 Table 2", quoted: "0.5", paired: {a: dqn_balanced_no_spike, b: dqn_balanced, metric: return_balanced, scenario: spike, stat: hi}}
+  - {id: m8-pair-dqn-spike-wins, source: "FR8 Table 2", quoted: "4", paired: {a: dqn_balanced_no_spike, b: dqn_balanced, metric: return_balanced, scenario: spike, stat: wins}}
+  - {id: m8-pair-dqn-spike-thr, source: "FR8 Table 2", quoted: "21.4", paired: {a: dqn_balanced_no_spike, b: threshold, metric: return_balanced, scenario: spike}}
+  - {id: m8-pair-dqn-peak, source: "FR8 Table 2", quoted: "-2.5", paired: {a: dqn_balanced_no_peak, b: dqn_balanced, metric: return_balanced, scenario: peak}}
+  - {id: m8-pair-dqn-peak-lo, source: "FR8 Table 2", quoted: "-4.5", paired: {a: dqn_balanced_no_peak, b: dqn_balanced, metric: return_balanced, scenario: peak, stat: lo}}
+  - {id: m8-pair-dqn-peak-hi, source: "FR8 Table 2", quoted: "-0.6", paired: {a: dqn_balanced_no_peak, b: dqn_balanced, metric: return_balanced, scenario: peak, stat: hi}}
+  - {id: m8-pair-dqn-peak-thr, source: "FR8 Table 2", quoted: "27.3", paired: {a: dqn_balanced_no_peak, b: threshold, metric: return_balanced, scenario: peak}}
+  - {id: m8-pair-ql-spike, source: "FR8 Table 2", quoted: "-11.0", paired: {a: q_learning_balanced_no_spike, b: q_learning_balanced, metric: return_balanced, scenario: spike}}
+  - {id: m8-pair-ql-peak, source: "FR8 Table 2", quoted: "1.0", paired: {a: q_learning_balanced_no_peak, b: q_learning_balanced, metric: return_balanced, scenario: peak}}
+  - {id: m8-pooled-ql-nospike, source: "Handover 8 pooled table", quoted: "-141.8", summary: {policy: q_learning_balanced_no_spike, metric: return_balanced}}
+  - {id: m8-pooled-dqn-nopeak, source: "Handover 8 pooled table", quoted: "-130.6", summary: {policy: dqn_balanced_no_peak, metric: return_balanced}}
+
+  # ---------------------------------------------------------------- Module 9: reward study (Feature report 9, Tables 1-4)
+  - {id: m9-ql-cost-own, source: "FR9 Table 2 / Handover Table 9.2", quoted: "-102.0", summary: {policy: q_learning_cost_focused, metric: return_cost_focused}}
+  - {id: m9-ql-cost-sla, source: "FR9 Table 1", quoted: "77.2", summary: {policy: q_learning_cost_focused, metric: sla_pct}}
+  - {id: m9-ql-cost-drop, source: "FR9 Table 1", quoted: "62.6", summary: {policy: q_learning_cost_focused, metric: dropped_pct}}
+  - {id: m9-ql-cost-srv, source: "FR9 Table 1", quoted: "1.89", summary: {policy: q_learning_cost_focused, metric: mean_servers}}
+  - {id: m9-ql-sla-own, source: "FR9 Table 2", quoted: "-167.9", summary: {policy: q_learning_sla_focused, metric: return_sla_focused}}
+  - {id: m9-ql-sla-sla, source: "FR9 Table 1", quoted: "1.9", summary: {policy: q_learning_sla_focused, metric: sla_pct}}
+  - {id: m9-ql-sla-srv, source: "FR9 Table 1", quoted: "9.36", summary: {policy: q_learning_sla_focused, metric: mean_servers}}
+  - {id: m9-ql-sla-act, source: "FR9 Table 1", quoted: "159", summary: {policy: q_learning_sla_focused, metric: scaling_actions}}
+  - {id: m9-dqn-cost-own, source: "FR9 Table 2", quoted: "-99.5", summary: {policy: dqn_cost_focused, metric: return_cost_focused}}
+  - {id: m9-dqn-cost-sla, source: "FR9 Table 1", quoted: "67.2", summary: {policy: dqn_cost_focused, metric: sla_pct}}
+  - {id: m9-dqn-cost-srv, source: "FR9 Table 1", quoted: "2.32", summary: {policy: dqn_cost_focused, metric: mean_servers}}
+  - {id: m9-dqn-sla-own, source: "FR9 Table 2", quoted: "-163.1", summary: {policy: dqn_sla_focused, metric: return_sla_focused}}
+  - {id: m9-dqn-sla-own-std, source: "Handover Table 9.2", quoted: "9.8", summary: {policy: dqn_sla_focused, metric: return_sla_focused, stat: std}}
+  - {id: m9-dqn-sla-sla, source: "FR9 Table 1", quoted: "3.4", summary: {policy: dqn_sla_focused, metric: sla_pct}}
+  - {id: m9-dqn-sla-srv, source: "FR9 Table 1", quoted: "8.10", summary: {policy: dqn_sla_focused, metric: mean_servers}}
+  - {id: m9-x-qlcost-bal, source: "FR9 Table 2", quoted: "-322.7", summary: {policy: q_learning_cost_focused, metric: return_balanced}}
+  - {id: m9-x-qlcost-sla, source: "FR9 Table 2", quoted: "-1205.4", summary: {policy: q_learning_cost_focused, metric: return_sla_focused}}
+  - {id: m9-x-qlsla-cost, source: "FR9 Table 2", quoted: "-144.8", summary: {policy: q_learning_sla_focused, metric: return_cost_focused}}
+  - {id: m9-x-qlsla-bal, source: "FR9 Table 2", quoted: "-149.4", summary: {policy: q_learning_sla_focused, metric: return_balanced}}
+  - {id: m9-x-dqncost-bal, source: "FR9 Table 2", quoted: "-294.7", summary: {policy: dqn_cost_focused, metric: return_balanced}}
+  - {id: m9-x-dqncost-sla, source: "FR9 Table 2", quoted: "-1075.5", summary: {policy: dqn_cost_focused, metric: return_sla_focused}}
+  - {id: m9-x-dqnbal-cost, source: "FR9 Table 2", quoted: "-121.1", summary: {policy: dqn_balanced, metric: return_cost_focused}}
+  - {id: m9-x-dqnsla-cost, source: "FR9 Table 2", quoted: "-122.2", summary: {policy: dqn_sla_focused, metric: return_cost_focused}}
+  - {id: m9-x-dqnsla-bal, source: "FR9 Table 2", quoted: "-130.4", summary: {policy: dqn_sla_focused, metric: return_balanced}}
+  - {id: m9-pool-rcost, source: "FR9 Table 2", quoted: "-198.1", summary: {policy: static_p95_pooled, metric: return_cost_focused}}
+  - {id: m9-pool-rbal, source: "FR9 Table 2", quoted: "-206.8", summary: {policy: static_p95_pooled, metric: return_balanced}}
+  - {id: m9-pool-rsla, source: "FR9 Table 2", quoted: "-241.7", summary: {policy: static_p95_pooled, metric: return_sla_focused}}
+  - {id: m9-pool-sla, source: "FR9 Table 1", quoted: "4.0", summary: {policy: static_p95_pooled, metric: sla_pct}}
+  - {id: m9-pool-srv, source: "FR9 Table 1", quoted: "13.00", summary: {policy: static_p95_pooled, metric: mean_servers}}
+  - {id: m9-ref-oracle, source: "FR9 Table 3", quoted: "-110.7", reference: {policy: oracle, metric: return_balanced}}
+  - {id: m9-ref-oracle-srv, source: "FR9 Table 3", quoted: "7.35", reference: {policy: oracle, metric: mean_servers}}
+  - {id: m9-ref-lag1-sla, source: "FR9 Table 3", quoted: "16.8", reference: {policy: lag1, metric: sla_pct}}
+  - {id: m9-ref-lag1-bal, source: "FR9 Table 3", quoted: "-159.5", reference: {policy: lag1, metric: return_balanced}}
+  - {id: m9-ref-lag1-sla-r, source: "FR9 Table 3", quoted: "-305.8", reference: {policy: lag1, metric: return_sla_focused}}
+  - {id: m9-ref-min-cost, source: "FR9 Table 3", quoted: "-106.5", reference: {policy: static_min, metric: return_cost_focused}}
+  - {id: m9-ref-min-bal, source: "FR9 Table 3", quoted: "-382.9", reference: {policy: static_min, metric: return_balanced}}
+  - {id: m9-ref-min-sla, source: "FR9 Table 3", quoted: "-1488.3", reference: {policy: static_min, metric: return_sla_focused}}
+  - {id: m9-vs-qlcost, source: "FR9 Table 4", quoted: "47.4", paired: {a: q_learning_cost_focused, b: threshold, metric: return_cost_focused}}
+  - {id: m9-vs-qlcost-wins, source: "FR9 Table 4", quoted: "41", paired: {a: q_learning_cost_focused, b: threshold, metric: return_cost_focused, stat: wins}}
+  - {id: m9-vs-dqncost, source: "FR9 Table 4", quoted: "49.9", paired: {a: dqn_cost_focused, b: threshold, metric: return_cost_focused}}
+  - {id: m9-vs-qlbal, source: "FR9 Table 4", quoted: "8.2", paired: {a: q_learning_balanced, b: threshold, metric: return_balanced}}
+  - {id: m9-vs-qlbal-lo, source: "FR9 Table 4", quoted: "2.0", paired: {a: q_learning_balanced, b: threshold, metric: return_balanced, stat: lo}}
+  - {id: m9-vs-qlsla, source: "FR9 Table 4", quoted: "2.1", paired: {a: q_learning_sla_focused, b: threshold, metric: return_sla_focused}}
+  - {id: m9-vs-qlsla-lo, source: "FR9 Table 4", quoted: "-3.2", paired: {a: q_learning_sla_focused, b: threshold, metric: return_sla_focused, stat: lo}}
+  - {id: m9-vs-qlsla-hi, source: "FR9 Table 4", quoted: "7.4", paired: {a: q_learning_sla_focused, b: threshold, metric: return_sla_focused, stat: hi}}
+  - {id: m9-vs-dqnsla, source: "FR9 Table 4", quoted: "6.9", paired: {a: dqn_sla_focused, b: threshold, metric: return_sla_focused}}
+  - {id: m9-vs-dqnsla-lo, source: "FR9 Table 4", quoted: "-0.2", paired: {a: dqn_sla_focused, b: threshold, metric: return_sla_focused, stat: lo}}
+  - {id: m9-vs-dqnsla-hi, source: "FR9 Table 4", quoted: "13.9", paired: {a: dqn_sla_focused, b: threshold, metric: return_sla_focused, stat: hi}}
+  - {id: m9-vs-dqnsla-wins, source: "FR9 Table 4", quoted: "39", paired: {a: dqn_sla_focused, b: threshold, metric: return_sla_focused, stat: wins}}
+  - {id: m9-vs-qlsla-spike, source: "FR9 Table 4 (spike only)", quoted: "-19.3", paired: {a: q_learning_sla_focused, b: threshold, metric: return_sla_focused, scenario: spike}}
+  - {id: m9-vs-dqnsla-spike, source: "FR9 Table 4 (spike only)", quoted: "-16.8", paired: {a: dqn_sla_focused, b: threshold, metric: return_sla_focused, scenario: spike}}
+  - {id: m9-diag-ql-sla, source: "FR9 §4 (SLA-trained − balanced-trained Q-Learning, scored SLA)", quoted: "39.9", paired: {a: q_learning_sla_focused, b: q_learning_balanced, metric: return_sla_focused}}
+  - {id: m9-diag-ql-sla-lo, source: "FR9 §4", quoted: "17.6", paired: {a: q_learning_sla_focused, b: q_learning_balanced, metric: return_sla_focused, stat: lo}}
+  - {id: m9-diag-dqn-bal, source: "Handover Table 9.4 (DQN balanced − sla_focused, scored balanced)", quoted: "0.8", paired: {a: dqn_balanced, b: dqn_sla_focused, metric: return_balanced}}
+  - {id: m9-diag-dqn-sla, source: "Handover Table 9.4 (DQN sla_focused − balanced, scored SLA)", quoted: "0.5", paired: {a: dqn_sla_focused, b: dqn_balanced, metric: return_sla_focused}}
+  - {id: m9-diag-dqn-sla-wins, source: "Handover Table 9.4", quoted: "26", paired: {a: dqn_sla_focused, b: dqn_balanced, metric: return_sla_focused, stat: wins}}

@@ -240,7 +240,27 @@ def main(argv=None):
 
 
 # --------------------------------------------------------------------------- figures
-def fig_frontier(S, study, agents, presets, scen, cfg, path):
+def label_groups(points, tol_x: float = 0.3, tol_y: float = 0.6):
+    """Group (x, y, key) points that lie within (tol_x, tol_y) of the first point of a group, so that
+    near-coincident points share one label. Returns [(x of the group's first point, max y, [keys])].
+    Module 10 (Figure 9.1 label fix): DQN λ 1 and λ 4 sit at about (8.1, 3.5 %)."""
+    groups: list[list] = []
+    for x, y, k in points:
+        for g in groups:
+            if abs(x - g[0]) <= tol_x and abs(y - g[1]) <= tol_y:
+                g[2].append(k)
+                g[3] = max(g[3], y)
+                break
+        else:
+            groups.append([x, y, [k], y])
+    return [(g[0], g[3], g[2]) for g in groups]
+
+
+FRONTIER_TITLE = ("Figure 9.1 — Cost–SLA operating points of each agent under the three training presets "
+                  "(test traces; whiskers: std over training seeds; lower-left is better)")
+
+
+def fig_frontier(S, study, agents, presets, scen, cfg, path, fig_title: str | None = FRONTIER_TITLE):
     """Panel 1: pooled, full range (shows the cost_focused collapse). Panel 2: pooled, zoomed on the
     presets with lambda >= 1. Panels 3-7: per scenario, same zoom; off-scale points are listed as text."""
     import matplotlib.pyplot as plt
@@ -266,11 +286,18 @@ def fig_frontier(S, study, agents, presets, scen, cfg, path):
                             zorder=2)
                 ax.scatter(r["mean_servers_mean"], r["sla_pct_mean"], s=80, marker=MARKER[p], color=COLORS[agent],
                            edgecolor="white", linewidth=1.5, zorder=3)
-                if sc == "all":
-                    dy = {("dqn", True): -13, ("q_learning", True): 6, ("dqn", False): 6, ("q_learning", False): 6}
-                    if zoom or p == presets[0]:
-                        ax.annotate(f"{LABEL[agent]} λ {lam(cfg, p):g}", (r["mean_servers_mean"], r["sla_pct_mean"]),
-                                    xytext=(8, dy[(agent, zoom)]), textcoords="offset points", fontsize=8, color=INK)
+            if sc == "all":
+                # Module 10 fix: points of one agent that (almost) coincide get ONE label ("DQN λ 1 / λ 4")
+                # instead of overlapping labels.
+                label_off = {("dqn", True): (4, -42), ("q_learning", True): (8, 6), ("dqn", False): (8, 6),
+                             ("q_learning", False): (8, 6)}
+                labelled = shown if zoom else [presets[0]]
+                for x, y, ps in label_groups([(pts[p]["mean_servers_mean"], pts[p]["sla_pct_mean"], p)
+                                              for p in labelled]):
+                    ax.annotate(f"{LABEL[agent]} " + " / ".join(f"λ {lam(cfg, p):g}" for p in ps), (x, y),
+                                xytext=label_off[(agent, zoom)], textcoords="offset points", fontsize=8, color=INK,
+                                arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.6, shrinkA=0, shrinkB=5)
+                                if (agent, zoom) == ("dqn", True) else None)
         for b, mk, fill in (("threshold", "X", True), ("static_p95_pooled", "s", False), ("static_p95", "s", True)):
             r = S.loc[(b, sc)]
             c = COLORS["threshold" if b == "threshold" else "static"]
@@ -298,15 +325,14 @@ def fig_frontier(S, study, agents, presets, scen, cfg, path):
                   Line2D([], [], color=COLORS["static"], marker="s", ls="none", ms=8,
                          label="static_p95 per-scenario (knows label)")])
     axes.flat[-1].legend(handles=handles, loc="center left", frameon=False, fontsize=9)
-    fig.suptitle("Figure 9.1 — Cost–SLA operating points of each agent under the three training presets "
-                 "(test traces; whiskers: std over training seeds; lower-left is better)", x=0.01, ha="left",
-                 fontsize=11, color=INK)
-    fig.tight_layout(rect=(0, 0, 1, 0.96))
+    if fig_title:
+        fig.suptitle(fig_title, x=0.01, ha="left", fontsize=11, color=INK)
+    fig.tight_layout(rect=(0, 0, 1, 0.96 if fig_title else 1))
     fig.savefig(path, dpi=150)
     plt.close(fig)
 
 
-def fig_rollout(root, study, agents, presets, cfg, sc, path):
+def fig_rollout(root, study, agents, presets, cfg, sc, path, fig_title: str | None = "default"):
     import matplotlib.pyplot as plt
     k = cfg.evaluation.seeds[0]
     cl = cfg.cluster
@@ -331,14 +357,21 @@ def fig_rollout(root, study, agents, presets, cfg, sc, path):
         ax.legend(loc="upper left", frameon=False, fontsize=8, ncol=2)
         tq.style(ax)
     axes[-1].set_xlabel("hour of day")
-    fig.suptitle(f"Figure 9.2 — '{sc}' test trace {k}: demand and SLA capacity (servers × {cl.server_capacity:g} × "
-                 f"{cl.sla_util:g}) under each training preset", x=0.01, ha="left", fontsize=11, color=INK)
-    fig.tight_layout(rect=(0, 0, 1, 0.97))
+    if fig_title == "default":
+        fig_title = (f"Figure 9.2 — '{sc}' test trace {k}: demand and SLA capacity (servers × {cl.server_capacity:g} × "
+                     f"{cl.sla_util:g}) under each training preset")
+    if fig_title:
+        fig.suptitle(fig_title, x=0.01, ha="left", fontsize=11, color=INK)
+    fig.tight_layout(rect=(0, 0, 1, 0.97 if fig_title else 1))
     fig.savefig(path, dpi=150)
     plt.close(fig)
 
 
-def fig_curves(res, study, agents, presets, cfg, path):
+CURVES_TITLE = ("Figure 9.3 — Greedy validation return during training (validation seeds, all scenarios pooled; "
+                "mean ± std over 3 training seeds; y-scales differ by preset)")
+
+
+def fig_curves(res, study, agents, presets, cfg, path, fig_title: str | None = CURVES_TITLE):
     import matplotlib.pyplot as plt
     fig, axes = plt.subplots(1, len(presets), figsize=(15, 4.2))
     for ax, p in zip(axes, presets):
@@ -357,10 +390,9 @@ def fig_curves(res, study, agents, presets, cfg, path):
         ax.set_ylabel(f"validation return ({SHORT[p]})")
         ax.legend(loc="lower right", frameon=False, fontsize=8)
         tq.style(ax)
-    fig.suptitle("Figure 9.3 — Greedy validation return during training (validation seeds, all scenarios pooled; "
-                 "mean ± std over 3 training seeds; y-scales differ by preset)", x=0.01, ha="left", fontsize=11,
-                 color=INK)
-    fig.tight_layout(rect=(0, 0, 1, 0.93))
+    if fig_title:
+        fig.suptitle(fig_title, x=0.01, ha="left", fontsize=11, color=INK)
+    fig.tight_layout(rect=(0, 0, 1, 0.93 if fig_title else 1))
     fig.savefig(path, dpi=150)
     plt.close(fig)
 

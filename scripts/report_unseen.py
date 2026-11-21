@@ -223,7 +223,11 @@ def state_coverage(root, spec, scenario, cfg):
     return never, rare
 
 
-def fig_bars(S, prs, path):
+BARS_TITLE = ("Figure 8.1 — Unseen-workload test on the 10 held-out test traces (bars: mean; whiskers: std over "
+              "training seeds, or over traces for baselines)")
+
+
+def fig_bars(S, prs, path, fig_title: str | None = BARS_TITLE):
     import matplotlib.pyplot as plt
     from matplotlib.patches import Patch
     held_scen = sorted({s for h, _ in prs for s in h.exclude_scenarios}, key=["spike", "peak", "steady", "gradual",
@@ -243,7 +247,10 @@ def fig_bars(S, prs, path):
         for ax, (m, title) in zip(axes[row], panels):
             for j, (pol, c, hatch, lab) in enumerate(bars):
                 r = S.loc[(pol, sc)]
-                ax.bar(j, r[f"{m}_mean"], 0.78, yerr=r[f"{m}_std"] if np.isfinite(r[f"{m}_std"]) else None,
+                sd0 = r[f"{m}_std"] if np.isfinite(r[f"{m}_std"]) else 0.0
+                # whiskers never below zero on non-negative metrics (Module 10, as in the Module 5 figures)
+                lo0 = sd0 if m == "return_balanced" else min(sd0, r[f"{m}_mean"])
+                ax.bar(j, r[f"{m}_mean"], 0.78, yerr=[[lo0], [sd0]] if np.isfinite(r[f"{m}_std"]) else None,
                        color="white" if hatch else c, edgecolor=c, hatch=hatch, lw=1.6,
                        error_kw={"lw": 0.8, "ecolor": MUTED, "capsize": 2})
                 v = r[f"{m}_mean"]
@@ -262,9 +269,9 @@ def fig_bars(S, prs, path):
         handles = [Patch(facecolor="white" if hatch else c, edgecolor=c, hatch=hatch, lw=1.6, label=lab)
                    for _, c, hatch, lab in bars]
         del handles
-    fig.suptitle("Figure 8.1 — Unseen-workload test on the 10 held-out test traces (bars: mean; whiskers: std over "
-                 "training seeds, or over traces for baselines)", x=0.01, ha="left", fontsize=11, color=INK)
-    fig.tight_layout(rect=(0, 0, 1, 0.96))
+    if fig_title:
+        fig.suptitle(fig_title, x=0.01, ha="left", fontsize=11, color=INK)
+    fig.tight_layout(rect=(0, 0, 1, 0.96 if fig_title else 1))
     fig.savefig(path, dpi=150)
     plt.close(fig)
 

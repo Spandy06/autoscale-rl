@@ -106,7 +106,20 @@ Categories:
 |---|---|---|
 | configs/experiments.yaml | Original (modified) | 4 entries: `{q_learning,dqn}_{cost_focused,sla_focused}`; Module 8 entries unchanged |
 | autoscale_rl/reward_study.py | Original | Study selection with one-factor check, YAML-vs-code preset guard, cross-scoring, paired diagonal check, exchange rates. The reference repository has one fixed reward and no reward study |
-| scripts/report_reward_study.py | Original | Tables 9.1–9.6 and Figures 9.1–9.3 (plot helpers imported from `train_q_learning.py`) |
+| scripts/report_reward_study.py | Original | Tables 9.1–9.7 and Figures 9.1–9.3 (plot helpers imported from `train_q_learning.py`) |
 | autoscale_rl/experiments.py, scripts/run_experiments.py | Original (modified) | Fix: `run_experiments(..., baseline_holdouts=)`; the CLI passes every registry hold-out so `--only` no longer drops `static_p95_no_<x>` from `_baselines/`. Default behaviour unchanged |
 | tests/test_reward_study.py | Original | 13 tests |
 | README.md | Original (modified) | Module 9 commands and paragraph |
+
+## Module 10 — Final figures and consolidated results (2026-11-20)
+
+| File | Category | Notes |
+|---|---|---|
+| autoscale_rl/report.py | Original | Consolidated summary (agents over training seeds, baselines over traces), paired differences, per-seed table, comparison with the module tables, check of quoted numbers. Reads results only |
+| scripts/make_report_figures.py | Original | Report Figures 1–9 and Tables 1–8, A1–A3 from `results/`; reuses the plotting functions of `train_dqn.py`, `report_unseen.py`, `report_reward_study.py` |
+| configs/report_claims.yaml | Original | 169 numbers quoted in Feature reports 5–9, each with the query that re-derives it |
+| scripts/report_reward_study.py | Original (modified) | Figure 9.1: near-coincident points of one agent share one label (`label_groups`; fixes the overlapping "DQN λ 1 / λ 4" labels); optional `fig_title` on the three figure functions (default = the Module 9 titles). Tables unchanged |
+| scripts/report_unseen.py | Original (modified) | `fig_bars`: optional `fig_title` (default = the Module 8 title); whiskers no longer drawn below zero for SLA % and servers. Tables unchanged |
+| tests/test_report.py | Original | 10 tests |
+| README.md | Original (modified) | Module 10 command and section; test count; Module 9 table range corrected to 9.1–9.7 |
+| CONTRIBUTIONS.md | Original (modified) | This section; Module 9 table range corrected to 9.1–9.7 |

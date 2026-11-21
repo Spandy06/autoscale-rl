@@ -21,7 +21,8 @@ held out from training. No real cloud resources or paid services are used.
 | DQN agent (`agents/dqn.py`, `agents/dqn_config.py`) | Done (Module 7) |
 | Experiment runner + unseen-workload test (`experiments.py`, `configs/experiments.yaml`) | Done (Module 8) |
 | Reward-design study (`reward_study.py`, 4 registry entries) | Done (Module 9) |
-| Final figures and report | Next |
+| Final figures and consolidated results (`report.py`, `make_report_figures.py`) | Done (Module 10) |
+| Final report | Next |
 
 ## Setup
 
@@ -39,7 +40,7 @@ build and needs NumPy 1.x). `config` and `workloads` work without the `rl` extra
 ## Run
 
 ```bash
-python -m pytest -q                       # all tests (463)
+python -m pytest -q                       # all tests (473)
 python scripts/plot_workloads.py          # workload figure + statistics (Module 2)
 python scripts/check_simulator.py         # simulator / reward-preset calibration (Module 3)
 python scripts/check_env.py               # env checks, reference rollouts, figures (Module 4)
@@ -52,7 +53,8 @@ python scripts/run_experiments.py --list             # experiment registry (conf
 python scripts/run_experiments.py --jobs 4           # train + test every registry experiment -> results/experiments/<id>/ (resumable)
 python scripts/report_unseen.py                      # unseen-workload tables 8.1-8.5 + figures 8.1-8.3 (Module 8)
 python scripts/run_experiments.py --jobs 4 --only q_learning_cost_focused dqn_cost_focused q_learning_sla_focused dqn_sla_focused
-python scripts/report_reward_study.py                # reward-design study tables 9.1-9.6 + figures 9.1-9.3 (Module 9)
+python scripts/report_reward_study.py                # reward-design study tables 9.1-9.7 + figures 9.1-9.3 (Module 9)
+python scripts/make_report_figures.py                # report figures 1-9, tables 1-8 + A1-A3, consistency and quoted-number checks (Module 10)
 ```
 
 ## Experiments
@@ -71,6 +73,15 @@ fixed). `report_reward_study.py` re-scores every test rollout under every preset
 table) and checks that the YAML presets equal the code presets used for re-scoring.
 
 Generated tables, traces and figures go to `results/` (git-ignored; regenerate with the scripts).
+
+## Report figures and consolidated results
+
+`make_report_figures.py` (Module 10) rebuilds the report's 9 figures and 8 tables from `results/experiments/` in one
+style and numbering, without training or loading any agent, and writes them to `results/report/`
+(`figures/fig01_*.png` … `fig09_*.png`, `captions.md`, `report_tables.md`, `tables/*.csv`). It also checks that the
+regenerated numbers equal the tables of Modules 5–9 in `results/tables/` (Table A2) and that every number quoted in
+the feature reports, listed in `configs/report_claims.yaml`, is reproduced at its printed precision (Table A3); it exits
+with status 1 if either check fails.
 
 ## Configuration
 
