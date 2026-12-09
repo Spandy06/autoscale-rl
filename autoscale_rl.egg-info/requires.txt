@@ -1,0 +1,15 @@
+numpy>=1.26
+pandas>=2.1
+matplotlib>=3.8
+pyyaml>=6.0
+
+[dev]
+pytest>=8.0
+
+[rl]
+gymnasium>=1.0
+torch>=2.2
+
+[rl:sys_platform == "darwin" and platform_machine == "x86_64"]
+numpy<2
+pandas<3

@@ -1,0 +1,17 @@
+Metadata-Version: 2.4
+Name: autoscale-rl
+Version: 0.1.0
+Summary: Cloud autoscaling with reinforcement learning (CSCI 5933 course project)
+Author: Spandana Erukulla
+Requires-Python: >=3.10
+Requires-Dist: numpy>=1.26
+Requires-Dist: pandas>=2.1
+Requires-Dist: matplotlib>=3.8
+Requires-Dist: pyyaml>=6.0
+Provides-Extra: rl
+Requires-Dist: gymnasium>=1.0; extra == "rl"
+Requires-Dist: torch>=2.2; extra == "rl"
+Requires-Dist: numpy<2; (sys_platform == "darwin" and platform_machine == "x86_64") and extra == "rl"
+Requires-Dist: pandas<3; (sys_platform == "darwin" and platform_machine == "x86_64") and extra == "rl"
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0; extra == "dev"
