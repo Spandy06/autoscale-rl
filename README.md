@@ -23,7 +23,7 @@ held out from training. No real cloud resources or paid services are used.
 | Reward-design study (`reward_study.py`, 4 registry entries) | Done (Module 9) |
 | Final figures and consolidated results (`report.py`, `make_report_figures.py`) | Done (Module 10) |
 | Module 12 extras: cost-leaning preset (λ 0.5), change penalty w_chg 0.2 (`extras.py`, `configs/extras.yaml`, `configs/experiments_extras.yaml`) | Done (Module 12) |
-| Final report | Next |
+| Final report | Done |
 
 ## Setup
 
