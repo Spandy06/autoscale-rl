@@ -7,7 +7,7 @@ one with the highest mean final validation return; the test traces are never tou
 
 Output: results/tables/q_learning_gamma_sweep.csv and a Markdown table on stdout.
 Usage:  python scripts/tune_q_learning.py [--gammas 0.9 0.95 0.99] [--episodes N] [--jobs 2]
-Original implementation.
+
 """
 
 from __future__ import annotations
