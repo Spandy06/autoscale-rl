@@ -12,7 +12,7 @@ Outputs (under --out, default results/):
   figures/unseen_rollout_<x>.png Figures 8.2 (spike), 8.3 (peak): DQN rollouts on the held-out scenario
 
 Usage:  python scripts/report_unseen.py [--root results/experiments] [--out results]
-Original implementation; plot style helpers are imported from scripts/train_q_learning.py.
+plot style helpers are imported from scripts/train_q_learning.py.
 """
 
 from __future__ import annotations
