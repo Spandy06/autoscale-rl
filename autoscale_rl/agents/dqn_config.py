@@ -1,7 +1,5 @@
 """``dqn:`` section of configs/default.yaml (Module 7 of autoscale_rl).
 
-Kept in its own module, free of torch, so ``config.load_config`` can validate the section without
-importing torch (the agent itself, ``agents/dqn.py``, imports torch). Original code.
 """
 
 from __future__ import annotations
