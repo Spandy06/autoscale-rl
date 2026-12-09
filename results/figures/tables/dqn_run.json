@@ -1,0 +1,34 @@
+{
+  "episodes": 600,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "eval_every": 50,
+  "dqn": {
+    "hidden_sizes": [
+      64,
+      64
+    ],
+    "lr": 0.0003,
+    "gamma": 0.9,
+    "batch_size": 64,
+    "buffer_size": 50000,
+    "learning_starts": 1000,
+    "train_every": 4,
+    "target_update_every": 250,
+    "loss": "huber",
+    "grad_clip": 10.0,
+    "epsilon_start": 1.0,
+    "epsilon_end": 0.05,
+    "epsilon_decay_fraction": 0.5,
+    "n_episodes": 600
+  },
+  "train_seconds": [
+    152.95328838401474,
+    152.93054121593013,
+    152.71468244679272
+  ],
+  "wall_seconds": 180.93793404987082
+}
