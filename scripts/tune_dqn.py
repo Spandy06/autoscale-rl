@@ -7,7 +7,7 @@ highest mean final greedy validation return over training seeds. Validation trac
 
 Output: results/tables/dqn_sweep.csv and a Markdown table on stdout.
 Usage:  python scripts/tune_dqn.py [--lrs 0.0003 0.001] [--gammas 0.9 0.95] [--episodes N] [--jobs 4]
-Original implementation (structure mirrors scripts/tune_q_learning.py).
+(structure mirrors scripts/tune_q_learning.py).
 """
 
 from __future__ import annotations
