@@ -1,12 +1,5 @@
 """Generic training loop and training settings (Module 6 of autoscale_rl).
 
-Original implementation. The episode loop in the reference repository
-(rah-ds/Cloud-Autoscaling-using-RL @ 7b2eed4, ``train_q_learning``) was read; this one differs:
-it passes ``terminated`` (not ``terminated or truncated``) to the learner, seeds the env once and
-then draws varied training traces from the env's own RNG, logs E9-style per-episode statistics
-from the env ``info`` (the reference read keys its env does not set), and runs periodic greedy
-validation through the Module 5 evaluation harness.
-
 Seeds
 -----
 * training traces: ``env.reset(seed=seed)`` once, then ``env.reset()``; the env samples a scenario
