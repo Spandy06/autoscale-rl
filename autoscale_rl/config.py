@@ -12,7 +12,6 @@ The section classes for the later modules are defined in their own modules (whic
 one), so they are imported lazily inside functions here to avoid an import cycle. None of them
 imports gymnasium or torch: ``load_config`` still works with numpy/pandas/pyyaml only.
 
-Original code (not adapted from the reference repository).
 """
 
 from __future__ import annotations
