@@ -1,10 +1,5 @@
 """Observation builder and Q-Learning discretiser (Module 4 of autoscale_rl).
 
-Original implementation. The reference repository (rah-ds/Cloud-Autoscaling-using-RL @ 7b2eed4)
-gives both its Q-table and its DQN the same three coarse buckets; here the DQN gets a continuous
-vector and Q-Learning gets a discretisation *of that same vector* (recommendation R3), so the two
-agents see the same information at different resolutions.
-
 Continuous observation at decision step t (float32, shape (6,)):
 
     index  name          definition                                  range
