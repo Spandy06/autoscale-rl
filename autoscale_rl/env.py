@@ -1,6 +1,6 @@
 """Gymnasium environment for cloud autoscaling (Module 4 of autoscale_rl).
 
-Original implementation. It composes the Module 2 workload generator, the Module 3 simulator
+It composes the Module 2 workload generator, the Module 3 simulator
 and reward, and the observation builder into a standard ``gymnasium.Env``.
 
 Episode structure (T = workload.episode_length, 288 by default)
