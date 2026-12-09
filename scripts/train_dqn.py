@@ -16,7 +16,7 @@ Outputs (under --out, default results/):
   figures/dqn_*.png                                6 figures
 
 Usage:  python scripts/train_dqn.py [--episodes N] [--seeds 0 1 2] [--eval-every 50] [--jobs 4]
-Original implementation; table and plot helpers are imported from scripts/train_q_learning.py.
+table and plot helpers are imported from scripts/train_q_learning.py.
 """
 
 from __future__ import annotations
