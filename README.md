@@ -151,8 +151,3 @@ test = [generate_workload("spike", seed=s) for s in eval_seeds(10)]
 Every trace is capped below the demand the cluster can serve at maximum size
 without an SLA violation, so violations always reflect policy decisions.
 
-## Attribution
-
-Parts of this project reference or adapt
-[rah-ds/Cloud-Autoscaling-using-RL](https://github.com/rah-ds/Cloud-Autoscaling-using-RL)
-(MIT License). See `THIRD_PARTY_NOTICES.md` and `CONTRIBUTIONS.md`.
