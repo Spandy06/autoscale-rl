@@ -10,7 +10,7 @@ Usage:
 
 Results go to results/experiments/<id>/ (see autoscale_rl/experiments.py). Finished (experiment, seed)
 runs are kept, so an interrupted run resumes. Then run scripts/report_unseen.py for the tables and figures.
-Original implementation.
+
 """
 
 from __future__ import annotations
