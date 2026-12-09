@@ -6,11 +6,6 @@
   fitted on *training* traces with ``fit_static_servers``.
 * ``RandomPolicy``: uniform random actions; a lower reference point only.
 
-Attribution: the reference repository (rah-ds/Cloud-Autoscaling-using-RL @ 7b2eed4, MIT,
-``ThresholdPolicy``) acts on a coarse utilisation *bucket*. It was referenced for the idea only;
-no code was copied. This threshold rule acts on the real CPU value and never requests a change
-it cannot make (at ``min_servers`` it does not scale down, at ``max_servers`` it does not scale
-up), as a real autoscaler with min/max replica bounds would.
 """
 
 from __future__ import annotations
