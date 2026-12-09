@@ -17,7 +17,7 @@ Outputs (under --out, default results/):
   figures/reward_curves.png      Figure 9.3  validation return during training, per preset
 
 Usage:  python scripts/report_reward_study.py [--root results/experiments] [--out results]
-Original implementation; plot style helpers are imported from scripts/train_q_learning.py.
+plot style helpers are imported from scripts/train_q_learning.py.
 """
 
 from __future__ import annotations
