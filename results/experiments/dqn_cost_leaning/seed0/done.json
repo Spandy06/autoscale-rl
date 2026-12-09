@@ -1,0 +1,25 @@
+{
+  "experiment": "dqn_cost_leaning",
+  "seed": 0,
+  "train_seconds": 166.20388136501424,
+  "eval_seconds": 5.475842276820913,
+  "episodes_trained": 600,
+  "ms_per_episode": 277.0064689416904,
+  "train_scenarios": [
+    "steady",
+    "gradual",
+    "spike",
+    "peak",
+    "low"
+  ],
+  "val_scenarios": [
+    "steady",
+    "gradual",
+    "spike",
+    "peak",
+    "low"
+  ],
+  "grad_steps": 42951,
+  "env_steps": 172800,
+  "n_parameters": 4803
+}

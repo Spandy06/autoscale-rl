@@ -1,0 +1,26 @@
+{
+  "experiment": "q_learning_cost_leaning",
+  "seed": 0,
+  "train_seconds": 204.49754272797145,
+  "eval_seconds": 3.406801809091121,
+  "episodes_trained": 3000,
+  "ms_per_episode": 68.16584757599048,
+  "train_scenarios": [
+    "steady",
+    "gradual",
+    "spike",
+    "peak",
+    "low"
+  ],
+  "val_scenarios": [
+    "steady",
+    "gradual",
+    "spike",
+    "peak",
+    "low"
+  ],
+  "states_visited": 322,
+  "n_states": 360,
+  "state_actions_tried": 932,
+  "fully_tried_states": 300
+}

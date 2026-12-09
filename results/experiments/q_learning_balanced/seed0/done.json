@@ -1,0 +1,26 @@
+{
+  "experiment": "q_learning_balanced",
+  "seed": 0,
+  "train_seconds": 209.3482520710677,
+  "eval_seconds": 3.345897088991478,
+  "episodes_trained": 3000,
+  "ms_per_episode": 69.7827506903559,
+  "train_scenarios": [
+    "steady",
+    "gradual",
+    "spike",
+    "peak",
+    "low"
+  ],
+  "val_scenarios": [
+    "steady",
+    "gradual",
+    "spike",
+    "peak",
+    "low"
+  ],
+  "states_visited": 327,
+  "n_states": 360,
+  "state_actions_tried": 946,
+  "fully_tried_states": 304
+}

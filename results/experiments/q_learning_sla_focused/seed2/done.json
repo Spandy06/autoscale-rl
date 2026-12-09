@@ -1,0 +1,26 @@
+{
+  "experiment": "q_learning_sla_focused",
+  "seed": 2,
+  "train_seconds": 235.4249038270209,
+  "eval_seconds": 3.0564988658297807,
+  "episodes_trained": 3000,
+  "ms_per_episode": 78.4749679423403,
+  "train_scenarios": [
+    "steady",
+    "gradual",
+    "spike",
+    "peak",
+    "low"
+  ],
+  "val_scenarios": [
+    "steady",
+    "gradual",
+    "spike",
+    "peak",
+    "low"
+  ],
+  "states_visited": 333,
+  "n_states": 360,
+  "state_actions_tried": 961,
+  "fully_tried_states": 310
+}

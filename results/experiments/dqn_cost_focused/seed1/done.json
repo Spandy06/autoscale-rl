@@ -1,0 +1,25 @@
+{
+  "experiment": "dqn_cost_focused",
+  "seed": 1,
+  "train_seconds": 181.4151293169707,
+  "eval_seconds": 5.502404388040304,
+  "episodes_trained": 600,
+  "ms_per_episode": 302.35854886161786,
+  "train_scenarios": [
+    "steady",
+    "gradual",
+    "spike",
+    "peak",
+    "low"
+  ],
+  "val_scenarios": [
+    "steady",
+    "gradual",
+    "spike",
+    "peak",
+    "low"
+  ],
+  "grad_steps": 42951,
+  "env_steps": 172800,
+  "n_parameters": 4803
+}

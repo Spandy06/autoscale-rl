@@ -1,0 +1,25 @@
+{
+  "experiment": "dqn_balanced_chg",
+  "seed": 1,
+  "train_seconds": 181.10677412315272,
+  "eval_seconds": 3.169511693995446,
+  "episodes_trained": 600,
+  "ms_per_episode": 301.8446235385879,
+  "train_scenarios": [
+    "steady",
+    "gradual",
+    "spike",
+    "peak",
+    "low"
+  ],
+  "val_scenarios": [
+    "steady",
+    "gradual",
+    "spike",
+    "peak",
+    "low"
+  ],
+  "grad_steps": 42951,
+  "env_steps": 172800,
+  "n_parameters": 4803
+}

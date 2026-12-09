@@ -1,0 +1,25 @@
+{
+  "experiment": "dqn_sla_focused",
+  "seed": 1,
+  "train_seconds": 185.0970001560636,
+  "eval_seconds": 3.179694710066542,
+  "episodes_trained": 600,
+  "ms_per_episode": 308.495000260106,
+  "train_scenarios": [
+    "steady",
+    "gradual",
+    "spike",
+    "peak",
+    "low"
+  ],
+  "val_scenarios": [
+    "steady",
+    "gradual",
+    "spike",
+    "peak",
+    "low"
+  ],
+  "grad_steps": 42951,
+  "env_steps": 172800,
+  "n_parameters": 4803
+}

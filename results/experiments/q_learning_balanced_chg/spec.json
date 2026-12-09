@@ -1,0 +1,119 @@
+{
+  "spec": {
+    "id": "q_learning_balanced_chg",
+    "agent": "q_learning",
+    "preset": "balanced_chg",
+    "exclude_scenarios": [],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "episodes": 3000,
+    "eval_every": 100,
+    "description": "Q-Learning, all scenarios, balanced reward with w_chg 0.2"
+  },
+  "config": {
+    "cluster": {
+      "min_servers": 1,
+      "max_servers": 20,
+      "server_capacity": 100.0,
+      "sla_util": 0.85
+    },
+    "workload": {
+      "step_minutes": 5,
+      "episode_length": 288,
+      "headroom": 0.95
+    },
+    "simulator": {
+      "over_util": 0.3,
+      "price_per_server_step": 1.0
+    },
+    "reward": {
+      "default_preset": "balanced",
+      "presets": {
+        "cost_focused": {
+          "w_cost": 1.0,
+          "w_sla": 0.25,
+          "w_over": 0.1,
+          "w_chg": 0.05,
+          "w_drop": 0.25
+        },
+        "balanced": {
+          "w_cost": 1.0,
+          "w_sla": 1.0,
+          "w_over": 0.1,
+          "w_chg": 0.05,
+          "w_drop": 1.0
+        },
+        "sla_focused": {
+          "w_cost": 1.0,
+          "w_sla": 4.0,
+          "w_over": 0.1,
+          "w_chg": 0.05,
+          "w_drop": 4.0
+        },
+        "cost_leaning": {
+          "w_cost": 1.0,
+          "w_sla": 0.5,
+          "w_over": 0.1,
+          "w_chg": 0.05,
+          "w_drop": 0.5
+        },
+        "balanced_chg": {
+          "w_cost": 1.0,
+          "w_sla": 1.0,
+          "w_over": 0.1,
+          "w_chg": 0.2,
+          "w_drop": 1.0
+        }
+      }
+    },
+    "env": {
+      "reward_preset": "balanced",
+      "initial_servers": "required",
+      "exclude_scenarios": [],
+      "observation": {
+        "util_clip": 2.0,
+        "demand_clip": 1.5,
+        "util_edges": [
+          0.3,
+          0.5,
+          0.7,
+          0.85,
+          1.0
+        ],
+        "trend_threshold": 0.03,
+        "time_bins": 1
+      }
+    },
+    "training": {
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "eval_every": 100,
+      "val_seeds_per_scenario": 2
+    },
+    "evaluation": {
+      "n_seeds": 10,
+      "scenarios": [
+        "steady",
+        "gradual",
+        "spike",
+        "peak",
+        "low"
+      ]
+    },
+    "q_learning": {
+      "alpha": 0.1,
+      "gamma": 0.9,
+      "epsilon_start": 1.0,
+      "epsilon_end": 0.05,
+      "epsilon_decay_fraction": 0.6,
+      "n_episodes": 3000,
+      "q_init": 0.0
+    }
+  }
+}
