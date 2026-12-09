@@ -21,7 +21,7 @@ counts). D is not logged, but it follows from the stored balanced return. ``resc
 every policy's return under any weights; ``rescore_check`` verifies it against the stored returns of the
 other two study presets (all episodes) and against ``return_env`` of the extras' own episodes.
 
-Light import (numpy, pandas). Original implementation.
+Light import (numpy, pandas).
 """
 
 from __future__ import annotations
