@@ -1,7 +1,7 @@
 """Common policy interface (recommendation R1): baselines and learned agents expose the same calls,
 so one evaluation harness measures all of them.
 
-Module 5 of autoscale_rl. Original implementation.
+Module 5 of autoscale_rl. 
 
 Contract
 --------
