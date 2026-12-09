@@ -1,8 +1,4 @@
 """Learning agents (Module 6: tabular Q-Learning; Module 7: DQN).
-
-Nothing here imports torch at package import time, so ``config.load_config`` stays light:
-``DQNConfig`` lives in a torch-free module, and ``DQNAgent`` / ``QNetwork`` / ``ReplayBuffer`` are
-loaded from ``agents/dqn.py`` (which imports torch) on first attribute access.
 """
 
 from .dqn_config import DQNConfig
