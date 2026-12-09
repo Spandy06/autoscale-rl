@@ -34,7 +34,6 @@ Output layout (``<root>`` defaults to ``results/experiments``)::
 Re-running an experiment with an identical spec and config resumes (complete seeds are skipped);
 a different spec or config under an existing id raises ``ExperimentConflict`` unless ``force``.
 
-Original implementation (no counterpart in the reference repository).
 """
 
 from __future__ import annotations
