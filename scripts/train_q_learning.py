@@ -17,7 +17,7 @@ Outputs (under --out, default results/):
   figures/q_learning_*.png             6 figures
 
 Usage:  python scripts/train_q_learning.py [--episodes N] [--seeds 0 1 2] [--time-bins 1 4] [--jobs 4]
-Original implementation.
+
 """
 
 from __future__ import annotations
