@@ -1,12 +1,5 @@
 """Deep Q-Network agent on the continuous observation (Module 7 of autoscale_rl).
 
-Adapted from rah-ds/Cloud-Autoscaling-using-RL (MIT License, Copyright (c) 2025 rah-ds) @ 7b2eed4,
-``src/agent/deep_rl_agents.py``: ``QNetwork``, ``ReplayBuffer`` and ``DQNAgent``. Kept from the
-source: an MLP Q-network (Linear-ReLU blocks, one output per action), uniform experience replay, a
-target network refreshed by a hard copy every N gradient steps, the target
-r + gamma (1 - d) max_a' Q_target(s', a'), Adam, gradient-norm clipping, epsilon-greedy
-exploration, and saving the network's ``state_dict``. Changed:
-
 * **Truncation bootstraps.** The source stores ``done = terminated or truncated``, so the 288-step
   time limit would cut the bootstrap. Here the buffer stores ``terminated`` only (always False in
   our env), the same rule as the Q-Learning agent (Module 4/6 decision).
