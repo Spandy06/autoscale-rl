@@ -1,6 +1,6 @@
 """Cluster simulator: the endogenous (action-dependent) part of the autoscaling MDP.
 
-Module 3 of autoscale_rl. Original implementation (no code from the reference repo).
+Module 3 of autoscale_rl. 
 
 Conventions
 -----------
