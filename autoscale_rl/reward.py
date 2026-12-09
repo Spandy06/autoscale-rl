@@ -1,10 +1,5 @@
 """Reward function for the autoscaling MDP.
 
-Module 3 of autoscale_rl. Original implementation. The idea of building the reward from
-separate cost / SLA / low-utilisation / action-change components is referenced from
-rah-ds/Cloud-Autoscaling-using-RL (MIT) @ 7b2eed4, src/agent/cloud_autoscaling_env.py;
-no code was copied. Unlike the reference, all weights are configurable, all terms are
-penalties (no bonus band), and the inputs are normalised.
 
     r_t = - w_cost  * n_t / N_max
           - w_sla   * 1[cpu_util > sla_util]
