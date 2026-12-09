@@ -28,7 +28,6 @@ allocation gap      mean_excess_servers = mean(max(0, n - req)), mean_shortfall_
 
 The reset step (n_0 serving d_0) is not a decision and is excluded, as in Module 4.
 
-Original implementation.
 """
 
 from __future__ import annotations
