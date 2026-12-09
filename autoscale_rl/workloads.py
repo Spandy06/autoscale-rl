@@ -19,13 +19,7 @@ Design
 * Training seeds are drawn from ``[0, EVAL_SEED_BASE)`` and evaluation seeds
   start at ``EVAL_SEED_BASE``, so the two sets can never overlap.
 
-Attribution
------------
-Original code. The ``spike`` scenario is *conceptually* inspired by
-``make_bursty_workload`` in rah-ds/Cloud-Autoscaling-using-RL
-(src/env_configs.py @ 7b2eed4, MIT License). No code was copied; this
-version injects additive bursts and keeps them within the feasible range
-instead of multiplying the signal by 3-7x and clipping it.
+
 """
 
 from __future__ import annotations
