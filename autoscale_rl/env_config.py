@@ -5,7 +5,6 @@ here *unchanged* so that ``config.ProjectConfig`` can hold it without importing 
 (config + workloads must stay usable with numpy/matplotlib only). ``env.py`` re-exports
 ``EnvConfig``, ``INITIAL_SERVER_MODES`` and ``load_env_config``, so existing imports keep working.
 
-Original implementation.
 """
 
 from __future__ import annotations
