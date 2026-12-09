@@ -1,0 +1,8 @@
+check,file,rows,cells,max_abs_diff,verdict
+Module 5 baselines (Tables E-G),baselines_summary.csv,24,672,5.684341886080802e-14,identical
+Module 6 Q-Learning (Tables I-M),q_learning_summary.csv,30,840,4.547473508864641e-13,identical
+Module 7 DQN (Tables P-V),dqn_summary.csv,36,1080,4.547473508864641e-13,identical
+Module 8 unseen workloads (Tables 8.1-8.5),unseen_summary.csv,102,2304,4.547473508864641e-13,identical
+Module 9 reward study (Tables 9.2-9.6),reward_summary.csv,54,1080,2.2737367544323206e-13,identical
+Module 9 cross-scoring (Table 9.3),reward_cross.csv,6,42,1.4210854715202004e-14,identical
+Module 9 reference allocations (Table 9.7),reward_reference.csv,150,900,2.2737367544323206e-13,identical

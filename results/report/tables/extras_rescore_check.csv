@@ -1,0 +1,5 @@
+check,episodes,max_abs_diff,ok
+return_cost_focused (stored) vs rescored,2450,9.947598300641403e-13,True
+return_sla_focused (stored) vs rescored,2450,8.697043085703626e-12,True
+return_env of agents trained under cost_leaning vs rescored,300,5.115907697472721e-13,True
+return_env of agents trained under balanced_chg vs rescored,300,9.663381206337363e-13,True
