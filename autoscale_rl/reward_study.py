@@ -12,7 +12,7 @@ the Module 8 runner (``autoscale_rl.experiments``); this module only *reads* its
 Scores under different presets are on different scales, so comparisons are made *within a column*
 (same scoring preset), never along a row.
 
-Light import (numpy, pandas only). Original implementation.
+Light import (numpy, pandas only). 
 """
 
 from __future__ import annotations
