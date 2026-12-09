@@ -1,4 +1,4 @@
-"""Module 10: final report figures and consolidated results, regenerated from results/ (no training).
+"""Module 10: final report figures and consolidated results, regenerated from results/.
 
 Reads the Module 8 runner output (results/experiments/: every registry experiment and the baselines on the
 same 50 test traces) and the Module 5-9 tables (results/tables/, for the consistency check only). Agents are
