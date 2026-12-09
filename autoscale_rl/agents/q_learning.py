@@ -1,11 +1,5 @@
 """Tabular Q-Learning agent (Module 6 of autoscale_rl).
 
-Adapted from rah-ds/Cloud-Autoscaling-using-RL (MIT License, Copyright (c) 2025 rah-ds)
-@ 7b2eed4, ``src/agent/q_learning_agent.py::QLearningAgent``. Kept from the source: a Q-table
-with one row per discrete state and one column per action, the update
-Q(s,a) <- Q(s,a) + alpha [target - Q(s,a)], epsilon-greedy exploration with a decaying epsilon,
-save/load, and extracting the greedy policy from the table. Changed:
-
 * **Truncation bootstraps.** The source sets ``done = terminated or truncated`` and uses
   target = r when done. Our env never terminates; the 288-step day is a time limit, so the
   target at the last step is still r + gamma max_a' Q(s', a') (Module 4 decision). Only
