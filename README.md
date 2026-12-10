@@ -27,13 +27,18 @@ held out from training. No real cloud resources or paid services are used.
 
 ## Setup
 
-Requires Python 3.10+.
+## Setup
+
+Tested with **Python 3.11.9** on macOS.
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate            # Windows: .venv\Scripts\activate
-pip install -e ".[rl,dev]"           # numpy, pandas, matplotlib, pyyaml + gymnasium, torch, pytest
+python3.11 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+pip install -e .
 ```
+
+`requirements.txt` pins the exact package versions used for all experiments.
 
 On an Intel Mac the `rl` extra pins `numpy<2` and `pandas<3` (torch 2.2.2 is the last Intel-Mac
 build and needs NumPy 1.x). `config` and `workloads` work without the `rl` extra.
@@ -150,4 +155,18 @@ test = [generate_workload("spike", seed=s) for s in eval_seeds(10)]
 
 Every trace is capped below the demand the cluster can serve at maximum size
 without an SLA violation, so violations always reflect policy decisions.
+
+## Results
+
+`results/` contains the outputs used in the final presentation. They are included so results can be inspected without re-running anything:
+
+| Path | Contents |
+|---|---|
+| `results/experiments/` | One folder per agent and reward configuration, with per-seed training history, validation, episode metrics, test traces and trained agents (`q_table.npz` / `q_network.pt`) |
+| `results/figures/` | Figures from each module (learning curves, policies, rollouts, trade-offs) |
+| `results/report/` | Final report figures and `captions.md` |
+| `results/tables/` | Summary tables (CSV and Markdown) |
+| `results/traces/`, `results/agents/` | Rollout traces and saved agents from earlier modules |
+
+Re-running the scripts in `scripts/` regenerates these files. For example, `python scripts/make_report_figures.py` rebuilds the report figures from `results/`. Seeds are fixed, so regenerated numbers should match the included ones.
 
