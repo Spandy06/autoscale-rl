@@ -27,8 +27,6 @@ held out from training. No real cloud resources or paid services are used.
 
 ## Setup
 
-## Setup
-
 Tested with **Python 3.11.9** on macOS.
 
 ```bash
@@ -87,7 +85,7 @@ the 10 registry experiments are not retrained (`run_experiments.py --list` shows
 `--no-baselines` leaves `_baselines/` untouched. Returns of every policy under the extra presets are
 derived exactly from the logged counts (`autoscale_rl.extras.rescore`, checked in Table A5).
 
-Generated tables, traces and figures go to `results/` (git-ignored; regenerate with the scripts).
+Generated tables, traces and figures go to results/ (the versions used in the report are included in the repo; see Results).
 
 ## Report figures and consolidated results
 
